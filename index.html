@@ -89,7 +89,7 @@
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">Stipend Allocation Simulator</h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Monthly Income: <span id="headerIncomeDisplay" class="font-semibold text-slate-800 dark:text-slate-200">₹70,000</span> • Savings Account Surplus Engine</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Monthly Income: <span id="headerIncomeDisplay" class="font-semibold text-slate-800 dark:text-slate-200">₹70,000</span> • Auto-Saved Plan</p>
         </div>
       </div>
 
@@ -123,14 +123,15 @@
         <div class="flex items-center gap-2">
           <span class="inline-block w-2 h-2 rounded-full bg-sky-500 animate-pulse"></span>
           <h2 class="text-sm font-semibold">Quick Strategy Presets</h2>
+          <span id="simSavedBadge" class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">• Saved locally</span>
         </div>
         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-          Employer deposits <strong id="infoBarIncomeDisplay" class="text-slate-700 dark:text-slate-200">₹70,000</strong> into your <strong>Savings Account</strong>. Any unallocated remainder stays intact in that account automatically.
+          Employer deposits <strong id="infoBarIncomeDisplay" class="text-slate-700 dark:text-slate-200">₹70,000</strong> into your <strong>Savings Account</strong>. All changes persist automatically across reloads.
         </p>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <button data-preset="balanced" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 transition-all">
+        <button data-preset="balanced" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all">
           Balanced Fast-Track
         </button>
         <button data-preset="emergency" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all">
@@ -141,6 +142,9 @@
         </button>
         <button data-preset="wishlist" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all">
           Wishlist Boost
+        </button>
+        <button id="btnResetSim" type="button" title="Reset simulator sliders to default ₹70,000 baseline" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200/80 dark:border-rose-800/60 transition-all">
+          Reset Plan
         </button>
       </div>
     </section>
@@ -564,10 +568,11 @@
 
   <script>
     (function () {
+      const SIM_STORAGE_KEY = 'stipendSimulatorState_v1';
       const PHASE1_EMI = 6117;
       const PHASE2_EMI = 0;
 
-      const state = {
+      const defaultSimState = {
         totalIncome: 70000,
         phase: 1,
         emi: PHASE1_EMI,
@@ -584,6 +589,8 @@
         wishlist: 10000,
         existingSip: 4000,
         ppf: 2500,
+        activePreset: 'balanced',
+        darkMode: null,
         pinned: {
           savingsAccount: false,
           expenditure: false,
@@ -593,15 +600,40 @@
         }
       };
 
+      function loadSimState() {
+        try {
+          const raw = localStorage.getItem(SIM_STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(defaultSimState));
+          const parsed = JSON.parse(raw);
+          return {
+            ...JSON.parse(JSON.stringify(defaultSimState)),
+            ...parsed,
+            expBreakdown: { ...defaultSimState.expBreakdown, ...(parsed.expBreakdown || {}) },
+            pinned: { ...defaultSimState.pinned, ...(parsed.pinned || {}) }
+          };
+        } catch (err) {
+          return JSON.parse(JSON.stringify(defaultSimState));
+        }
+      }
+
+      let state = loadSimState();
+
+      function saveSimState() {
+        try {
+          localStorage.setItem(SIM_STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.warn('Unable to persist simulator state:', err);
+        }
+      }
+
       const MIN_LIMITS = {
         savingsAccount: 0,
         expenditure: 0,
         emergency: 0,
-        investment: 4000,
+        investment: state.existingSip,
         wishlist: 0
       };
 
-      // Baskets that actively draw from the Savings Account deposit
       const OUTFLOW_KEYS = ['expenditure', 'emergency', 'investment', 'wishlist'];
       const ALL_BASKET_KEYS = ['savingsAccount', 'expenditure', 'emergency', 'investment', 'wishlist'];
 
@@ -628,7 +660,6 @@
         }, 2600);
       }
 
-      // Redistributes a given pool across a set of unpinned keys while respecting minimum floors
       function distributePoolAcrossKeys(keysToAdjust, targetSum) {
         if (keysToAdjust.length === 0) return;
 
@@ -688,14 +719,12 @@
         }
       }
 
-      // Master allocation engine:
-      // Any unallocated remainder naturally stays inside state.savingsAccount unless savingsAccount is pinned or edited directly.
       function setBasketValue(changedKey, rawNewValue) {
         MIN_LIMITS.investment = state.existingSip;
+        state.activePreset = null;
         const availablePool = state.totalIncome - state.emi;
 
         if (changedKey === 'savingsAccount') {
-          // User directly sets target retained balance in Savings Account; rebalance unpinned outflow baskets
           let pinnedOutflowSum = 0;
           let adjustableOutflows = [];
           OUTFLOW_KEYS.forEach((k) => {
@@ -720,8 +749,6 @@
           const remainingForOutflows = availablePool - clampedSavings - pinnedOutflowSum;
           distributePoolAcrossKeys(adjustableOutflows, remainingForOutflows);
         } else {
-          // User changes an outflow basket (Expenditure, Emergency, Investment, Wishlist)
-          // First, check if Savings Account is unpinned — if so, Savings Account absorbs the surplus/deficit!
           let pinnedOthersSum = 0;
           ALL_BASKET_KEYS.forEach((k) => {
             if (k !== changedKey && state.pinned[k]) {
@@ -739,14 +766,12 @@
           state[changedKey] = clampedVal;
 
           if (!state.pinned.savingsAccount) {
-            // Savings Account acts as the primary deposit account holding whatever remains intact
             const otherOutflowsSum = OUTFLOW_KEYS.reduce((acc, k) => acc + state[k], 0);
             const leftoverInSavings = availablePool - otherOutflowsSum;
 
             if (leftoverInSavings >= 0) {
               state.savingsAccount = leftoverInSavings;
             } else {
-              // Outflows exceeded available pool; Savings Account hits ₹0 and other unpinned outflows scale down
               state.savingsAccount = 0;
               const adjustableOtherOutflows = OUTFLOW_KEYS.filter((k) => k !== changedKey && !state.pinned[k]);
               const pinnedOtherOutflows = OUTFLOW_KEYS.reduce((acc, k) => acc + (k !== changedKey && state.pinned[k] ? state[k] : 0), 0);
@@ -754,7 +779,6 @@
               distributePoolAcrossKeys(adjustableOtherOutflows, poolForOthers);
             }
           } else {
-            // Savings Account is pinned at a fixed retained target; rebalance remaining unpinned outflows
             const adjustableOtherOutflows = OUTFLOW_KEYS.filter((k) => k !== changedKey && !state.pinned[k]);
             if (adjustableOtherOutflows.length === 0) {
               showToast('Savings Account is pinned. Unpin a basket to rebalance.');
@@ -775,10 +799,9 @@
         syncUI();
       }
 
-      // When employer stipend changes, any extra income lands in Savings Account (if unpinned),
-      // or scales baskets down if income drops below current commitments.
       function updateTotalIncome(rawIncome) {
         MIN_LIMITS.investment = state.existingSip;
+        state.activePreset = null;
 
         const pinnedSum = ALL_BASKET_KEYS.reduce((acc, k) => acc + (state.pinned[k] ? state[k] : 0), 0);
         const unpinnedMinSum = ALL_BASKET_KEYS.reduce((acc, k) => acc + (!state.pinned[k] ? MIN_LIMITS[k] : 0), 0);
@@ -840,13 +863,13 @@
             datasets: [{
               data: [0, 18000, 19000, 4000, 12883, 10000, 6117],
               backgroundColor: [
-                '#0ea5e9', // Sky Blue - Savings Account
-                '#f59e0b', // Amber - Expenditure
-                '#10b981', // Emerald - Emergency
-                '#4338ca', // Deep Indigo - Existing MF SIP
-                '#6366f1', // Indigo - Equity/ETFs + PPF
-                '#8b5cf6', // Violet - Wishlist
-                '#f43f5e'  // Rose - Loan EMI
+                '#0ea5e9',
+                '#f59e0b',
+                '#10b981',
+                '#4338ca',
+                '#6366f1',
+                '#8b5cf6',
+                '#f43f5e'
               ],
               borderWidth: 2,
               borderColor: isDark ? '#0f172a' : '#ffffff',
@@ -984,9 +1007,13 @@
           incomeSlider.max = state.totalIncome;
         }
         incomeSlider.value = state.totalIncome;
-        document.getElementById('input-totalIncome').value = state.totalIncome;
+        const incomeInput = document.getElementById('input-totalIncome');
+        incomeInput.value = state.totalIncome;
+        incomeInput.setAttribute('value', state.totalIncome);
 
-        // EMI Card
+        // Phase Toggle Buttons & EMI Card
+        const btnP1 = document.getElementById('btnPhase1');
+        const btnP2 = document.getElementById('btnPhase2');
         document.getElementById('emiDisplay').textContent = formatINR(state.emi);
         document.getElementById('emiPctDisplay').textContent = state.totalIncome > 0
           ? ((state.emi / state.totalIncome) * 100).toFixed(1) + '%'
@@ -995,12 +1022,25 @@
         if (state.phase === 1) {
           document.getElementById('emiBadge').textContent = "Fixed Anchor • Ends Sep '27";
           document.getElementById('emiSubtitle').textContent = "8 installments of ₹6,117 (Jan–Aug '27) + ₹6,540.42 final EMI on Sep 5, 2027";
+          btnP1.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm';
+          btnP2.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
         } else {
           document.getElementById('emiBadge').textContent = "Loan Paid Off • Oct '27+";
           document.getElementById('emiSubtitle').textContent = "₹6,117 freed up and automatically deployed into your investment basket";
+          btnP2.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all bg-white dark:bg-slate-700 text-emerald-600 dark:text-emerald-300 shadow-sm';
+          btnP1.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
         }
 
-        // All 5 Interactive Baskets (Savings Account + 4 Outflow Baskets)
+        // Preset Pill Highlighting
+        document.querySelectorAll('.preset-btn').forEach((b) => {
+          if (b.getAttribute('data-preset') === state.activePreset) {
+            b.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 transition-all';
+          } else {
+            b.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all';
+          }
+        });
+
+        // All 5 Interactive Baskets
         const dynamicPoolMax = Math.max(0, state.totalIncome - state.emi);
         ALL_BASKET_KEYS.forEach((k) => {
           const val = state[k];
@@ -1027,6 +1067,18 @@
             card.classList.add('ring-2', 'ring-slate-400/50', 'dark:ring-slate-600');
           } else {
             card.classList.remove('ring-2', 'ring-slate-400/50', 'dark:ring-slate-600');
+          }
+        });
+
+        // Pin Buttons State Sync
+        document.querySelectorAll('.pin-btn').forEach((pb) => {
+          const k = pb.getAttribute('data-pin');
+          if (state.pinned[k]) {
+            pb.classList.remove('text-slate-400');
+            pb.classList.add('bg-slate-800', 'text-white', 'dark:bg-indigo-600', 'border-transparent');
+          } else {
+            pb.classList.add('text-slate-400');
+            pb.classList.remove('bg-slate-800', 'text-white', 'dark:bg-indigo-600', 'border-transparent');
           }
         });
 
@@ -1110,7 +1162,7 @@
         document.getElementById('kpiEfMonths').textContent = state.emergency > 0 ? `${efMonths} mos` : '∞ mos';
         document.getElementById('kpiEfTarget').textContent = `Target: ${formatINR(efTarget)} (6× Exp)`;
 
-        // Center Savings/Investment Rate (Includes Savings Account Remainder + Emergency Fund + Long-Term Investment)
+        // Center Savings/Investment Rate
         const totalWealthBuilding = state.savingsAccount + state.emergency + state.investment;
         const wealthPct = state.totalIncome > 0
           ? ((totalWealthBuilding / state.totalIncome) * 100).toFixed(1)
@@ -1162,7 +1214,30 @@
         }
         document.getElementById('corpus1Yr').textContent = formatINR(yearlyCorpus[0]);
         document.getElementById('corpus5Yr').textContent = formatINR(yearlyCorpus[4]);
+
+        // Persist simulator state automatically
+        saveSimState();
       }
+
+      // Expose helper so Level 2 backup/restore can read or restore the simulator plan seamlessly
+      window.__stipendSimulatorAPI = {
+        getState: () => state,
+        setState: (incoming) => {
+          state = {
+            ...JSON.parse(JSON.stringify(defaultSimState)),
+            ...incoming,
+            expBreakdown: { ...defaultSimState.expBreakdown, ...(incoming.expBreakdown || {}) },
+            pinned: { ...defaultSimState.pinned, ...(incoming.pinned || {}) }
+          };
+          if (typeof state.darkMode === 'boolean') {
+            document.documentElement.classList.toggle('dark', state.darkMode);
+            if (donutChart) donutChart.destroy();
+            if (projChart) projChart.destroy();
+            initCharts();
+          }
+          syncUI();
+        }
+      };
 
       function bindEvents() {
         document.getElementById('slider-totalIncome').addEventListener('input', (e) => {
@@ -1196,7 +1271,6 @@
           });
         });
 
-        // Expenditure Sub-Category Inputs (Rent, Food, Groceries, Commute & Bills)
         const subMap = {
           'expSub-rent': 'rent',
           'expSub-food': 'food',
@@ -1215,13 +1289,13 @@
           });
         });
 
-        // Editable Existing MF SIP Input
         document.getElementById('input-existingSip').addEventListener('change', (e) => {
           const rawVal = parseFloat(e.target.value);
           if (isNaN(rawVal) || rawVal < 0) {
             syncUI();
             return;
           }
+          state.activePreset = null;
           const pinnedSum = ALL_BASKET_KEYS.reduce((acc, k) => acc + (k !== 'investment' && state.pinned[k] ? state[k] : 0), 0);
           const minOthers = ALL_BASKET_KEYS.reduce((acc, k) => acc + (k !== 'investment' && !state.pinned[k] ? MIN_LIMITS[k] : 0), 0);
           const maxPossibleInv = Math.max(0, state.totalIncome - state.emi - pinnedSum - minOthers);
@@ -1237,7 +1311,6 @@
           }
         });
 
-        // Editable Equity / ETFs Input
         document.getElementById('input-newEquity').addEventListener('change', (e) => {
           const rawEq = parseFloat(e.target.value);
           if (isNaN(rawEq) || rawEq < 0) {
@@ -1248,13 +1321,13 @@
           setBasketValue('investment', targetTotalInvestment);
         });
 
-        // Editable PPF Anchor Input
         document.getElementById('input-ppf').addEventListener('change', (e) => {
           const rawPpf = parseFloat(e.target.value);
           if (isNaN(rawPpf) || rawPpf < 0) {
             syncUI();
             return;
           }
+          state.activePreset = null;
           const newPpf = Math.round(rawPpf);
           const currentEq = Math.max(0, state.investment - state.existingSip - state.ppf);
 
@@ -1267,13 +1340,12 @@
           }
         });
 
-        // PPF Sub-Slider
         document.getElementById('slider-ppf').addEventListener('input', (e) => {
+          state.activePreset = null;
           state.ppf = parseFloat(e.target.value) || 0;
           syncUI();
         });
 
-        // Pin / Freeze Buttons
         document.querySelectorAll('.pin-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             const key = btn.getAttribute('data-pin');
@@ -1294,42 +1366,26 @@
             };
 
             if (state.pinned[key]) {
-              btn.classList.remove('text-slate-400');
-              btn.classList.add('bg-slate-800', 'text-white', 'dark:bg-indigo-600', 'border-transparent');
               showToast(`Pinned ${labelMap[key]} at ${formatINR(state[key])}`);
-            } else {
-              btn.classList.add('text-slate-400');
-              btn.classList.remove('bg-slate-800', 'text-white', 'dark:bg-indigo-600', 'border-transparent');
             }
             syncUI();
           });
         });
 
-        const btnP1 = document.getElementById('btnPhase1');
-        const btnP2 = document.getElementById('btnPhase2');
-
-        btnP1.addEventListener('click', () => {
+        document.getElementById('btnPhase1').addEventListener('click', () => {
           if (state.phase === 1) return;
           state.phase = 1;
           state.emi = PHASE1_EMI;
-
           setBasketValue('investment', Math.max(state.existingSip, state.investment - PHASE1_EMI));
-
-          btnP1.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm';
-          btnP2.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
           showToast('Switched to Phase 1: ₹6,117 monthly EMI locked');
         });
 
-        btnP2.addEventListener('click', () => {
+        document.getElementById('btnPhase2').addEventListener('click', () => {
           if (state.phase === 2) return;
           state.phase = 2;
           state.emi = PHASE2_EMI;
-
           state.investment += PHASE1_EMI;
           syncUI();
-
-          btnP2.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all bg-white dark:bg-slate-700 text-emerald-600 dark:text-emerald-300 shadow-sm';
-          btnP1.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
           showToast('Switched to Phase 2 (Oct 2027+): +₹6,117 shifted to Investments!');
         });
 
@@ -1342,20 +1398,12 @@
             ALL_BASKET_KEYS.forEach((k) => {
               state.pinned[k] = false;
             });
-            document.querySelectorAll('.pin-btn').forEach((pb) => {
-              pb.classList.add('text-slate-400');
-              pb.classList.remove('bg-slate-800', 'text-white', 'dark:bg-indigo-600', 'border-transparent');
-            });
 
+            state.activePreset = presetName;
             state.phase = 1;
             state.emi = PHASE1_EMI;
-            btnP1.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm';
-            btnP2.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
-
             state.existingSip = p.existingSip;
             MIN_LIMITS.investment = state.existingSip;
-
-            // Reset itemized expenditure sub-categories to 0 when applying a macro preset
             state.expBreakdown = { rent: 0, food: 0, groceries: 0, commuteBills: 0 };
 
             const scale = (state.totalIncome - state.emi) / (70000 - PHASE1_EMI);
@@ -1368,17 +1416,22 @@
             const totalOutflows = state.emi + state.expenditure + state.emergency + state.investment + state.wishlist;
             state.savingsAccount = Math.max(0, state.totalIncome - totalOutflows);
 
-            document.querySelectorAll('.preset-btn').forEach((b) => {
-              b.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all';
-            });
-            btn.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 transition-all';
-
             syncUI();
           });
         });
 
+        document.getElementById('btnResetSim').addEventListener('click', () => {
+          const currentDark = state.darkMode;
+          state = JSON.parse(JSON.stringify(defaultSimState));
+          state.darkMode = currentDark;
+          MIN_LIMITS.investment = state.existingSip;
+          syncUI();
+          showToast('Simulator reset to default ₹70,000 plan.');
+        });
+
         document.getElementById('themeToggle').addEventListener('click', () => {
-          document.documentElement.classList.toggle('dark');
+          const isNowDark = document.documentElement.classList.toggle('dark');
+          state.darkMode = isNowDark;
           if (donutChart) donutChart.destroy();
           if (projChart) projChart.destroy();
           initCharts();
@@ -1387,7 +1440,9 @@
       }
 
       window.addEventListener('DOMContentLoaded', () => {
-        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        if (typeof state.darkMode === 'boolean') {
+          document.documentElement.classList.toggle('dark', state.darkMode);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
           document.documentElement.classList.add('dark');
         }
         initCharts();
@@ -1422,7 +1477,7 @@
   <section id="financeTracker" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 space-y-5">
     <div class="flex flex-wrap items-end justify-between gap-3 pt-2">
       <div><div class="text-xs font-bold uppercase tracking-widest text-indigo-500">Level 2 · Actuals & goals</div><h2 class="text-2xl font-extrabold tracking-tight mt-1">Personal Finance Tracker</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Record what actually happened, compare it with your plan, and build goal-specific deposits.</p></div>
-      <div class="flex flex-wrap gap-2"><button id="ftExport" class="ft-btn bg-slate-900 text-white dark:bg-indigo-600">Export backup</button><button id="ftCsv" class="ft-btn border border-slate-300 dark:border-slate-700">Download transactions CSV</button><label class="ft-btn border border-slate-300 dark:border-slate-700 cursor-pointer">Import backup<input id="ftImport" type="file" accept="application/json" class="hidden"></label></div>
+      <div class="flex flex-wrap gap-2"><button id="ftExport" class="ft-btn bg-slate-900 text-white dark:bg-indigo-600">Export full backup</button><button id="ftCsv" class="ft-btn border border-slate-300 dark:border-slate-700">Download transactions CSV</button><label class="ft-btn border border-slate-300 dark:border-slate-700 cursor-pointer">Import backup<input id="ftImport" type="file" accept="application/json" class="hidden"></label></div>
     </div>
     <div class="ft-card flex flex-wrap items-center justify-between gap-3">
       <div><div class="text-sm font-bold">Monthly control centre</div><p class="text-xs text-slate-500 dark:text-slate-400">Select a month to review or backfill its records.</p></div>
@@ -1447,7 +1502,7 @@
         <div class="border-t border-slate-100 dark:border-slate-800 pt-3"><div class="flex justify-between text-xs"><span class="text-slate-500">Simulator planned monthly income</span><strong id="ftPlannedIncome">—</strong></div><p class="text-[11px] text-slate-400 mt-1">Reference only; actual income is counted when you record an income transaction.</p></div>
       </div>
       <div class="lg:col-span-3 ft-card">
-        <div class="flex flex-wrap justify-between items-center gap-2 mb-3"><div><h3 class="font-bold">Monthly transaction ledger</h3><p class="text-xs text-slate-500 dark:text-slate-400">Edit or delete an entry to correct your records.</p></div><span id="ftCount" class="text-xs text-slate-500">0 entries</span></div>
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-3"><div><h3 class="font-bold">Monthly transaction ledger</h3><p class="text-xs text-slate-500 dark:text-slate-400">Delete an entry to correct your records.</p></div><span id="ftCount" class="text-xs text-slate-500">0 entries</span></div>
         <div class="overflow-x-auto"><table class="ft-table"><thead><tr><th>Date</th><th>Transaction</th><th>Category / Goal</th><th class="text-right">Amount</th><th></th></tr></thead><tbody id="ftLedger"><tr><td colspan="5" class="text-center text-slate-400 py-8">No transactions for this month yet.</td></tr></tbody></table></div>
       </div>
     </div>
@@ -1460,9 +1515,9 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3" id="ftGoals"></div>
       <div class="text-[11px] text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-3">Goal balances are calculated from opening balances, deposits and withdrawals recorded in this tracker. Market returns and interest are not assumed.</div>
     </div>
-    <div class="ft-card flex flex-wrap justify-between items-center gap-2"><div><div class="font-bold text-sm">Your data stays in this browser</div><p class="text-xs text-slate-500">Records are saved locally on this device. Export backups regularly before clearing browser data or changing devices.</p></div><button id="ftReset" class="ft-btn border border-rose-300 text-rose-600">Clear tracker data</button></div>
+    <div class="ft-card flex flex-wrap justify-between items-center gap-2"><div><div class="font-bold text-sm">Your data stays in this browser</div><p class="text-xs text-slate-500">Both your Simulator plan and Tracker records are saved locally on this device. Export backups regularly before clearing browser data.</p></div><button id="ftReset" class="ft-btn border border-rose-300 text-rose-600">Clear tracker data</button></div>
   </section>
-  <dialog id="ftGoalDialog" class="rounded-2xl p-0 w-[min(92vw,480px)] shadow-2xl backdrop:bg-slate-950/50"><form id="ftGoalForm" class="p-5 space-y-3"><div class="flex justify-between"><div><h3 class="font-bold text-lg">Create a savings goal</h3><p class="text-xs text-slate-500">Set a target and optional starting balance.</p></div><button type="button" id="ftGoalClose" class="text-slate-400 text-xl">×</button></div><div><label class="ft-label">Goal name</label><input id="ftGoalName" class="ft-input" required maxlength="50" placeholder="e.g. Car down payment"></div><div class="grid grid-cols-2 gap-2"><div><label class="ft-label">Target amount (₹)</label><input id="ftGoalTarget" class="ft-input" type="number" min="1" required placeholder="e.g. 500000"></div><div><label class="ft-label">Opening balance (₹)</label><input id="ftGoalOpening" class="ft-input" type="number" min="0" value="0"></div></div><div><label class="ft-label">Target date (optional)</label><input id="ftGoalDate" class="ft-input" type="date"></div><button class="ft-btn bg-indigo-600 text-white w-full">Create goal</button></form></dialog>
+  <dialog id="ftGoalDialog" class="rounded-2xl p-0 w-[min(92vw,480px)] shadow-2xl backdrop:bg-slate-950/50 dark:bg-slate-900 dark:text-slate-100"><form id="ftGoalForm" class="p-5 space-y-3"><div class="flex justify-between"><div><h3 class="font-bold text-lg">Create a savings goal</h3><p class="text-xs text-slate-500">Set a target and optional starting balance.</p></div><button type="button" id="ftGoalClose" class="text-slate-400 text-xl">×</button></div><div><label class="ft-label">Goal name</label><input id="ftGoalName" class="ft-input" required maxlength="50" placeholder="e.g. Car down payment"></div><div class="grid grid-cols-2 gap-2"><div><label class="ft-label">Target amount (₹)</label><input id="ftGoalTarget" class="ft-input" type="number" min="1" required placeholder="e.g. 500000"></div><div><label class="ft-label">Opening balance (₹)</label><input id="ftGoalOpening" class="ft-input" type="number" min="0" value="0"></div></div><div><label class="ft-label">Target date (optional)</label><input id="ftGoalDate" class="ft-input" type="date"></div><button class="ft-btn bg-indigo-600 text-white w-full">Create goal</button></form></dialog>
   <script>
   (() => {
     const KEY='stipendFinanceTracker_v1';
@@ -1501,10 +1556,10 @@
     const dlg=$('ftGoalDialog');$('ftAddGoal').onclick=()=>dlg.showModal();$('ftGoalClose').onclick=()=>dlg.close();
     $('ftGoalForm').addEventListener('submit',e=>{e.preventDefault();const target=Number($('ftGoalTarget').value),opening=Number($('ftGoalOpening').value||0);if(target<=0||opening<0)return;db.goals.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name:$('ftGoalName').value.trim(),target,opening,date:$('ftGoalDate').value});save();dlg.close();e.target.reset();$('ftGoalOpening').value=0;render()});
     $('ftGoals').addEventListener('click',e=>{const add=e.target.closest('[data-goal-add]'),wd=e.target.closest('[data-goal-withdraw]'),del=e.target.closest('[data-goal-delete]');if(add||wd){const id=(add||wd).dataset.goalAdd||(wd&&wd.dataset.goalWithdraw);const g=goalById(id);const raw=prompt((add?'Deposit into ':'Withdraw from ')+g.name+' (₹):');if(raw===null)return;const amount=Number(raw);if(!Number.isFinite(amount)||amount<=0)return;if(wd&&amount>goalBalance(g)){alert('Withdrawal exceeds recorded balance.');return;}db.transactions.push({id:String(Date.now())+Math.random(),type:add?'contribution':'withdrawal',amount,date:today(),category:'Goal transfer',description:add?'Goal deposit':'Goal withdrawal',goalId:id,created:Date.now()});save();month=monthNow();$('ftMonth').value=month;render()}else if(del&&confirm('Delete this goal and all its linked deposit/withdrawal records?')){const id=del.dataset.goalDelete;db.goals=db.goals.filter(g=>g.id!==id);db.transactions=db.transactions.filter(t=>t.goalId!==id);save();render()}});
-    $('ftExport').onclick=()=>{const blob=new Blob([JSON.stringify({...db,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});download(blob,'stipend-finance-backup-'+today()+'.json')};
+    $('ftExport').onclick=()=>{const simPlan=window.__stipendSimulatorAPI?window.__stipendSimulatorAPI.getState():null;const blob=new Blob([JSON.stringify({...db,simulatorPlan:simPlan,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});download(blob,'stipend-finance-backup-'+today()+'.json')};
     $('ftCsv').onclick=()=>{const rows=[['Date','Type','Description','Category','Goal','Amount'],...db.transactions.map(t=>[t.date,t.type,t.description,t.category,goalById(t.goalId)?.name||'',t.amount])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');download(new Blob([csv],{type:'text/csv'}),'stipend-transactions.csv')};
     function download(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
-    $('ftImport').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x.transactions)||!Array.isArray(x.goals))throw Error();if(!confirm('Replace current tracker records with this backup?'))return;db={transactions:x.transactions,goals:x.goals,budgets:x.budgets||{}};save();render();alert('Backup restored.')}catch{alert('Invalid tracker backup file.')}e.target.value=''});
+    $('ftImport').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x.transactions)||!Array.isArray(x.goals))throw Error();if(!confirm('Replace current records with this backup?'))return;db={transactions:x.transactions,goals:x.goals,budgets:x.budgets||{}};save();if(x.simulatorPlan&&window.__stipendSimulatorAPI){window.__stipendSimulatorAPI.setState(x.simulatorPlan);}render();alert('Backup restored.')}catch{alert('Invalid backup file.')}e.target.value=''});
     $('ftReset').onclick=()=>{if(confirm('Permanently clear all tracker transactions, goals and budgets from this browser? Export a backup first if needed.')){db={transactions:[],goals:[],budgets:{}};save();render()}};
     const incomeInput=$('input-totalIncome');if(incomeInput){new MutationObserver(render).observe(incomeInput,{attributes:true,attributeFilter:['value']});incomeInput.addEventListener('input',render);incomeInput.addEventListener('change',render)}
     render();
