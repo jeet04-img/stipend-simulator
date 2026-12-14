@@ -279,7 +279,7 @@
           </div>
         </div>
 
-        <!-- 4. SLIDER: Long-Term Investment -->
+        <!-- 4. SLIDER: Long-Term Investment (All Sub-Baskets Editable) -->
         <div id="card-investment" class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm transition-all">
           <div class="flex items-center justify-between gap-2 mb-3">
             <div class="flex items-center gap-2.5">
@@ -287,11 +287,11 @@
               <div>
                 <div class="flex items-center gap-2 flex-wrap">
                   <h3 class="font-bold text-sm sm:text-base">Long-Term Investment</h3>
-                  <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">
-                    Min ₹4,000 Existing SIP Locked
+                  <span id="mfFloorBadge" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">
+                    Min ₹4,000 MF SIP
                   </span>
                 </div>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Includes your ₹4,000 existing MF SIP + fresh ETFs/SIPs + optional PPF</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Customize Existing MF SIP, Equity / ETFs, and PPF below</p>
               </div>
             </div>
 
@@ -315,22 +315,41 @@
             <span id="pct-investment" class="w-12 text-right text-xs font-bold text-indigo-600 dark:text-indigo-400">24.1%</span>
           </div>
 
+          <!-- Editable Sub-Allocation Cards -->
           <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
-            <div class="grid grid-cols-3 gap-2 text-center">
-              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60">
-                <div class="text-[11px] text-slate-500 dark:text-slate-400">Existing MF SIP</div>
-                <div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">₹4,000 <span class="text-[10px] text-indigo-500">Fixed</span></div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <!-- Editable Existing MF SIP -->
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                <label for="input-existingSip" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Existing MF SIP</label>
+                <div class="relative flex items-center">
+                  <span class="absolute left-2.5 text-xs font-bold text-slate-400">₹</span>
+                  <input id="input-existingSip" type="number" step="100" min="0" value="4000"
+                    class="w-full pl-6 pr-2 py-1 text-right font-bold text-xs sm:text-sm rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-indigo-500 outline-none" />
+                </div>
               </div>
-              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60">
-                <div class="text-[11px] text-slate-500 dark:text-slate-400">New Equity / ETFs</div>
-                <div id="newEquityDisplay" class="text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400">₹10,383</div>
+
+              <!-- Editable Equity / ETFs -->
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                <label for="input-newEquity" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Equity / ETFs</label>
+                <div class="relative flex items-center">
+                  <span class="absolute left-2.5 text-xs font-bold text-indigo-400">₹</span>
+                  <input id="input-newEquity" type="number" step="100" min="0" value="10383"
+                    class="w-full pl-6 pr-2 py-1 text-right font-bold text-xs sm:text-sm rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-indigo-600 dark:text-indigo-400 focus:ring-2 focus:ring-indigo-500 outline-none" />
+                </div>
               </div>
-              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60">
-                <div class="text-[11px] text-slate-500 dark:text-slate-400">PPF Anchor</div>
-                <div id="ppfAmountDisplay" class="text-xs sm:text-sm font-bold text-cyan-600 dark:text-cyan-400">₹2,500</div>
+
+              <!-- Editable PPF Anchor -->
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                <label for="input-ppf" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">PPF Anchor</label>
+                <div class="relative flex items-center">
+                  <span class="absolute left-2.5 text-xs font-bold text-cyan-500">₹</span>
+                  <input id="input-ppf" type="number" step="100" min="0" value="2500"
+                    class="w-full pl-6 pr-2 py-1 text-right font-bold text-xs sm:text-sm rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-cyan-600 dark:text-cyan-400 focus:ring-2 focus:ring-cyan-500 outline-none" />
+                </div>
               </div>
             </div>
 
+            <!-- Optional PPF Sub-Slider synced with PPF Anchor input -->
             <div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-3 border border-slate-200/70 dark:border-slate-700/70">
               <div class="flex items-center justify-between text-xs mb-1.5">
                 <span class="font-semibold text-slate-700 dark:text-slate-300">Optional PPF Allocation (Inside Investment)</span>
@@ -458,7 +477,6 @@
 
   <script>
     (function () {
-      const MIN_EXISTING_SIP = 4000;
       const PHASE1_EMI = 6117;
       const PHASE2_EMI = 0;
 
@@ -470,6 +488,7 @@
         emergency: 19000,
         investment: 16883,
         wishlist: 10000,
+        existingSip: 4000,
         ppf: 2500,
         pinned: {
           expenditure: false,
@@ -482,17 +501,17 @@
       const MIN_LIMITS = {
         expenditure: 5000,
         emergency: 0,
-        investment: MIN_EXISTING_SIP,
+        investment: 4000,
         wishlist: 0
       };
 
       const BASKET_KEYS = ['expenditure', 'emergency', 'investment', 'wishlist'];
 
       const PRESETS = {
-        balanced: { expenditure: 18000, emergency: 19000, investment: 16883, wishlist: 10000, ppf: 2500 },
-        emergency: { expenditure: 16000, emergency: 28000, investment: 13883, wishlist: 6000, ppf: 1500 },
-        equity: { expenditure: 17000, emergency: 12000, investment: 27883, wishlist: 7000, ppf: 2500 },
-        wishlist: { expenditure: 18000, emergency: 14000, investment: 14883, wishlist: 17000, ppf: 2000 }
+        balanced: { expenditure: 18000, emergency: 19000, investment: 16883, wishlist: 10000, existingSip: 4000, ppf: 2500 },
+        emergency: { expenditure: 16000, emergency: 28000, investment: 13883, wishlist: 6000, existingSip: 4000, ppf: 1500 },
+        equity: { expenditure: 17000, emergency: 12000, investment: 27883, wishlist: 7000, existingSip: 4000, ppf: 2500 },
+        wishlist: { expenditure: 18000, emergency: 14000, investment: 14883, wishlist: 17000, existingSip: 4000, ppf: 2000 }
       };
 
       function formatINR(num) {
@@ -512,6 +531,9 @@
       }
 
       function setBasketValue(changedKey, rawNewValue) {
+        // Keep investment floor synced with current Existing MF SIP
+        MIN_LIMITS.investment = state.existingSip;
+
         const availablePool = state.totalIncome - state.emi;
 
         let pinnedSum = 0;
@@ -593,7 +615,7 @@
           state[targetKey] = Math.max(MIN_LIMITS[targetKey], state[targetKey] + drift);
         }
 
-        const maxPpfAllowed = Math.max(0, state.investment - MIN_EXISTING_SIP);
+        const maxPpfAllowed = Math.max(0, state.investment - state.existingSip);
         if (state.ppf > maxPpfAllowed) {
           state.ppf = maxPpfAllowed;
         }
@@ -602,6 +624,8 @@
       }
 
       function updateTotalIncome(rawIncome) {
+        MIN_LIMITS.investment = state.existingSip;
+
         const pinnedSum = BASKET_KEYS.reduce((acc, k) => acc + (state.pinned[k] ? state[k] : 0), 0);
         const unpinnedMinSum = BASKET_KEYS.reduce((acc, k) => acc + (!state.pinned[k] ? MIN_LIMITS[k] : 0), 0);
         const minRequiredIncome = state.emi + pinnedSum + unpinnedMinSum;
@@ -647,8 +671,8 @@
             labels: [
               'Expenditure (Living)',
               'Emergency Fund',
-              'Existing MF SIP (Locked)',
-              'New ETFs & PPF',
+              'Existing MF SIP',
+              'Equity / ETFs & PPF',
               'Wishlist Budget',
               'Loan EMI (Fixed)'
             ],
@@ -769,7 +793,7 @@
           const extraFromLoanEnd = (state.phase === 1 && m > 9) ? PHASE1_EMI : 0;
           const activeMonthlyInvestment = state.investment + extraFromLoanEnd;
 
-          const monthlyPpf = Math.min(state.ppf, Math.max(0, activeMonthlyInvestment - MIN_EXISTING_SIP));
+          const monthlyPpf = Math.min(state.ppf, Math.max(0, activeMonthlyInvestment - state.existingSip));
           const monthlyEquity = activeMonthlyInvestment - monthlyPpf;
 
           equityBalance = (equityBalance + monthlyEquity) * (1 + equityMonthlyRate);
@@ -786,6 +810,8 @@
       }
 
       function syncUI() {
+        MIN_LIMITS.investment = state.existingSip;
+
         document.getElementById('headerIncomeDisplay').textContent = formatINR(state.totalIncome);
         document.getElementById('infoBarIncomeDisplay').textContent = formatINR(state.totalIncome);
         document.getElementById('donutCenterIncome').textContent = formatINR(state.totalIncome);
@@ -818,6 +844,8 @@
           const card = document.getElementById(`card-${k}`);
 
           const maxBound = Math.max(MIN_LIMITS[k], dynamicPoolMax);
+          slider.min = MIN_LIMITS[k];
+          input.min = MIN_LIMITS[k];
           slider.max = maxBound;
           input.max = maxBound;
 
@@ -834,14 +862,28 @@
           }
         });
 
-        const maxPpf = Math.max(0, state.investment - MIN_EXISTING_SIP);
+        // Update Editable Investment Sub-Baskets
+        document.getElementById('mfFloorBadge').textContent = `Min ${formatINR(state.existingSip)} MF SIP`;
+
+        const maxPpf = Math.max(0, state.investment - state.existingSip);
         const ppfSlider = document.getElementById('slider-ppf');
         ppfSlider.max = Math.min(15000, maxPpf);
         ppfSlider.value = state.ppf;
 
-        const newEquityAmount = Math.max(0, state.investment - MIN_EXISTING_SIP - state.ppf);
-        document.getElementById('newEquityDisplay').textContent = formatINR(newEquityAmount);
-        document.getElementById('ppfAmountDisplay').textContent = formatINR(state.ppf);
+        const newEquityAmount = Math.max(0, state.investment - state.existingSip - state.ppf);
+
+        const sipInput = document.getElementById('input-existingSip');
+        const eqInput = document.getElementById('input-newEquity');
+        const ppfInput = document.getElementById('input-ppf');
+
+        sipInput.value = state.existingSip;
+        eqInput.value = newEquityAmount;
+        ppfInput.value = state.ppf;
+
+        sipInput.disabled = state.pinned.investment;
+        eqInput.disabled = state.pinned.investment;
+        ppfInput.disabled = state.pinned.investment;
+        ppfSlider.disabled = state.pinned.investment;
 
         const annualPpf = state.ppf * 12;
         document.getElementById('ppfLimitBadge').textContent = `${formatINR(annualPpf)}/yr (Max ₹1.5L/yr)`;
@@ -877,12 +919,12 @@
         const wealthPct = ((totalWealthBuilding / state.totalIncome) * 100).toFixed(1);
         document.getElementById('centerSavingsRate').textContent = `${wealthPct}% Saved/Invested`;
 
-        const newInvestCombined = Math.max(0, state.investment - MIN_EXISTING_SIP);
+        const newInvestCombined = Math.max(0, state.investment - state.existingSip);
         if (donutChart) {
           donutChart.data.datasets[0].data = [
             state.expenditure,
             state.emergency,
-            MIN_EXISTING_SIP,
+            state.existingSip,
             newInvestCombined,
             state.wishlist,
             state.emi
@@ -893,8 +935,8 @@
         const legendItems = [
           { label: 'Expenditure', val: state.expenditure, color: 'bg-amber-500' },
           { label: 'Emergency Fund', val: state.emergency, color: 'bg-emerald-500' },
-          { label: 'Existing MF SIP', val: MIN_EXISTING_SIP, color: 'bg-indigo-700' },
-          { label: 'New ETFs + PPF', val: newInvestCombined, color: 'bg-indigo-500' },
+          { label: 'Existing MF SIP', val: state.existingSip, color: 'bg-indigo-700' },
+          { label: 'Equity/ETFs + PPF', val: newInvestCombined, color: 'bg-indigo-500' },
           { label: 'Wishlist', val: state.wishlist, color: 'bg-violet-500' },
           { label: 'Loan EMI', val: state.emi, color: 'bg-rose-500' }
         ];
@@ -952,6 +994,59 @@
           });
         });
 
+        // Editable Existing MF SIP Input
+        document.getElementById('input-existingSip').addEventListener('change', (e) => {
+          const rawVal = parseFloat(e.target.value);
+          if (isNaN(rawVal) || rawVal < 0) {
+            syncUI();
+            return;
+          }
+          const pinnedSum = BASKET_KEYS.reduce((acc, k) => acc + (k !== 'investment' && state.pinned[k] ? state[k] : 0), 0);
+          const minOthers = BASKET_KEYS.reduce((acc, k) => acc + (k !== 'investment' && !state.pinned[k] ? MIN_LIMITS[k] : 0), 0);
+          const maxPossibleInv = state.totalIncome - state.emi - pinnedSum - minOthers;
+
+          const newSip = Math.min(Math.round(rawVal), maxPossibleInv);
+          state.existingSip = newSip;
+          MIN_LIMITS.investment = newSip;
+
+          if (state.investment < newSip + state.ppf) {
+            setBasketValue('investment', newSip + state.ppf);
+          } else {
+            syncUI();
+          }
+        });
+
+        // Editable Equity / ETFs Input
+        document.getElementById('input-newEquity').addEventListener('change', (e) => {
+          const rawEq = parseFloat(e.target.value);
+          if (isNaN(rawEq) || rawEq < 0) {
+            syncUI();
+            return;
+          }
+          const targetTotalInvestment = state.existingSip + state.ppf + Math.round(rawEq);
+          setBasketValue('investment', targetTotalInvestment);
+        });
+
+        // Editable PPF Anchor Input
+        document.getElementById('input-ppf').addEventListener('change', (e) => {
+          const rawPpf = parseFloat(e.target.value);
+          if (isNaN(rawPpf) || rawPpf < 0) {
+            syncUI();
+            return;
+          }
+          const newPpf = Math.round(rawPpf);
+          const currentEq = Math.max(0, state.investment - state.existingSip - state.ppf);
+
+          if (state.existingSip + newPpf <= state.investment) {
+            state.ppf = newPpf;
+            syncUI();
+          } else {
+            state.ppf = newPpf;
+            setBasketValue('investment', state.existingSip + newPpf + currentEq);
+          }
+        });
+
+        // PPF Sub-Slider
         document.getElementById('slider-ppf').addEventListener('input', (e) => {
           state.ppf = parseFloat(e.target.value) || 0;
           syncUI();
@@ -988,7 +1083,7 @@
           state.phase = 1;
           state.emi = PHASE1_EMI;
 
-          setBasketValue('investment', Math.max(MIN_EXISTING_SIP, state.investment - PHASE1_EMI));
+          setBasketValue('investment', Math.max(state.existingSip, state.investment - PHASE1_EMI));
 
           btnP1.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm';
           btnP2.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
@@ -1027,12 +1122,15 @@
             btnP1.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm';
             btnP2.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
 
+            state.existingSip = p.existingSip;
+            MIN_LIMITS.investment = state.existingSip;
+
             const scale = (state.totalIncome - state.emi) / (70000 - PHASE1_EMI);
             state.expenditure = Math.max(MIN_LIMITS.expenditure, Math.round(p.expenditure * scale));
             state.emergency = Math.round(p.emergency * scale);
             state.wishlist = Math.round(p.wishlist * scale);
             state.investment = Math.max(MIN_LIMITS.investment, state.totalIncome - state.emi - state.expenditure - state.emergency - state.wishlist);
-            state.ppf = Math.min(p.ppf, Math.max(0, state.investment - MIN_EXISTING_SIP));
+            state.ppf = Math.min(p.ppf, Math.max(0, state.investment - state.existingSip));
 
             document.querySelectorAll('.preset-btn').forEach((b) => {
               b.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all';
