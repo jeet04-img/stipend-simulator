@@ -89,7 +89,7 @@
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">Stipend Allocation Simulator</h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Monthly Income: <span id="headerIncomeDisplay" class="font-semibold text-slate-800 dark:text-slate-200">₹70,000</span> • Auto-Balanced Engine</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Monthly Income: <span id="headerIncomeDisplay" class="font-semibold text-slate-800 dark:text-slate-200">₹70,000</span> • Savings Account Surplus Engine</p>
         </div>
       </div>
 
@@ -121,11 +121,11 @@
     <section class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div>
         <div class="flex items-center gap-2">
-          <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="inline-block w-2 h-2 rounded-full bg-sky-500 animate-pulse"></span>
           <h2 class="text-sm font-semibold">Quick Strategy Presets</h2>
         </div>
         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-          Moving any slider auto-balances unlocked baskets so your total stays locked at <strong id="infoBarIncomeDisplay" class="text-slate-700 dark:text-slate-200">₹70,000</strong>. Use the pin icon to freeze any basket.
+          Employer deposits <strong id="infoBarIncomeDisplay" class="text-slate-700 dark:text-slate-200">₹70,000</strong> into your <strong>Savings Account</strong>. Any unallocated remainder stays intact in that account automatically.
         </p>
       </div>
 
@@ -158,19 +158,19 @@
               </div>
               <div>
                 <h3 class="font-bold text-sm sm:text-base">Monthly Stipend / Income</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Adjust your total monthly take-home pool</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Primary employer credit deposited into your Savings Account</p>
               </div>
             </div>
 
             <div class="relative flex items-center">
               <span class="absolute left-3 text-xs font-bold text-slate-400">₹</span>
-              <input id="input-totalIncome" type="number" step="500" min="20000" max="500000" value="70000"
+              <input id="input-totalIncome" type="number" step="500" min="0" max="500000" value="70000"
                 class="w-32 pl-6 pr-2.5 py-1.5 text-right font-extrabold text-sm rounded-xl bg-white dark:bg-slate-800 border border-indigo-300 dark:border-indigo-700 focus:ring-2 focus:ring-indigo-500 outline-none" />
             </div>
           </div>
 
           <div class="flex items-center gap-3">
-            <input id="slider-totalIncome" type="range" min="20000" max="300000" step="1000" value="70000" class="text-indigo-600 bg-slate-200 dark:bg-slate-700" />
+            <input id="slider-totalIncome" type="range" min="15000" max="300000" step="1000" value="70000" class="text-indigo-600 bg-slate-200 dark:bg-slate-700" />
             <span class="w-12 text-right text-xs font-bold text-indigo-600 dark:text-indigo-400">100%</span>
           </div>
         </div>
@@ -205,14 +205,56 @@
           </div>
         </div>
 
-        <!-- 2. SLIDER: Expenditure -->
+        <!-- 2. PRIMARY DEPOSIT & REMAINDER HUB: Savings Account -->
+        <div id="card-savingsAccount" class="bg-white dark:bg-slate-900 rounded-2xl p-5 border-2 border-sky-200 dark:border-sky-800/70 shadow-sm transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-3.5 h-3.5 rounded-full bg-sky-500 shrink-0"></span>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="font-bold text-sm sm:text-base">Savings Account (Primary Deposit)</h3>
+                  <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300">
+                    Intact Unallocated Remainder
+                  </span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Employer stipend lands here; absorbs any leftover balance after all allocations</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" data-pin="savingsAccount" class="pin-btn p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors" title="Pin/Freeze this retained balance">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
+                </svg>
+              </button>
+
+              <div class="relative flex items-center">
+                <span class="absolute left-3 text-xs font-bold text-sky-500">₹</span>
+                <input id="input-savingsAccount" type="number" step="100" min="0" max="63883" value="0"
+                  class="w-28 pl-6 pr-2.5 py-1.5 text-right font-extrabold text-sm rounded-xl bg-sky-50/70 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 text-sky-700 dark:text-sky-300 focus:ring-2 focus:ring-sky-500 outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <input id="slider-savingsAccount" type="range" min="0" max="63883" step="100" value="0" class="text-sky-500 bg-slate-200 dark:bg-slate-700" />
+            <span id="pct-savingsAccount" class="w-12 text-right text-xs font-bold text-sky-600 dark:text-sky-400">0.0%</span>
+          </div>
+
+          <div class="mt-2.5 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <span>Total Outflows (EMI + Allocations): <strong id="totalAllocatedInline" class="text-slate-700 dark:text-slate-200">₹70,000</strong></span>
+            <span>1-Year Retained Cash: <strong id="savingsOneYrInline" class="text-sky-600 dark:text-sky-400">₹0</strong></span>
+          </div>
+        </div>
+
+        <!-- 3. SLIDER & SUB-CATEGORIES: Expenditure -->
         <div id="card-expenditure" class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm transition-all">
           <div class="flex items-center justify-between gap-2 mb-3">
             <div class="flex items-center gap-2.5">
               <span class="w-3.5 h-3.5 rounded-full bg-amber-500 shrink-0"></span>
               <div>
                 <h3 class="font-bold text-sm sm:text-base">Expenditure (Living & Needs)</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Rent/home share, food, groceries, commute & bills</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Organized by Rent, Food, Groceries, and Commute & Bills</p>
               </div>
             </div>
 
@@ -225,24 +267,69 @@
 
               <div class="relative flex items-center">
                 <span class="absolute left-3 text-xs font-bold text-slate-400">₹</span>
-                <input id="input-expenditure" type="number" step="100" min="5000" max="63883" value="18000"
+                <input id="input-expenditure" type="number" step="100" min="0" max="63883" value="18000"
                   class="w-28 pl-6 pr-2.5 py-1.5 text-right font-bold text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-amber-500 outline-none" />
               </div>
             </div>
           </div>
 
           <div class="flex items-center gap-3">
-            <input id="slider-expenditure" type="range" min="5000" max="63883" step="100" value="18000" class="text-amber-500 bg-slate-200 dark:bg-slate-700" />
+            <input id="slider-expenditure" type="range" min="0" max="63883" step="100" value="18000" class="text-amber-500 bg-slate-200 dark:bg-slate-700" />
             <span id="pct-expenditure" class="w-12 text-right text-xs font-bold text-amber-600 dark:text-amber-400">25.7%</span>
+          </div>
+
+          <!-- 4 Organized Expenditure Sub-Categories (Default ₹0) -->
+          <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Expenditure Sub-Categories</span>
+              <span id="expSubSumBadge" class="text-[11px] font-medium text-amber-600 dark:text-amber-400">Itemized: ₹0 (Unassigned)</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                <label for="expSub-rent" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Rent</label>
+                <div class="relative flex items-center">
+                  <span class="absolute left-2 text-xs font-bold text-amber-500">₹</span>
+                  <input id="expSub-rent" type="number" step="100" min="0" value="0"
+                    class="exp-sub-input w-full pl-5 pr-1.5 py-1 text-right font-bold text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-amber-500 outline-none" />
+                </div>
+              </div>
+
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                <label for="expSub-food" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Food</label>
+                <div class="relative flex items-center">
+                  <span class="absolute left-2 text-xs font-bold text-amber-500">₹</span>
+                  <input id="expSub-food" type="number" step="100" min="0" value="0"
+                    class="exp-sub-input w-full pl-5 pr-1.5 py-1 text-right font-bold text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-amber-500 outline-none" />
+                </div>
+              </div>
+
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                <label for="expSub-groceries" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Groceries</label>
+                <div class="relative flex items-center">
+                  <span class="absolute left-2 text-xs font-bold text-amber-500">₹</span>
+                  <input id="expSub-groceries" type="number" step="100" min="0" value="0"
+                    class="exp-sub-input w-full pl-5 pr-1.5 py-1 text-right font-bold text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-amber-500 outline-none" />
+                </div>
+              </div>
+
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                <label for="expSub-commuteBills" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Commute & Bills</label>
+                <div class="relative flex items-center">
+                  <span class="absolute left-2 text-xs font-bold text-amber-500">₹</span>
+                  <input id="expSub-commuteBills" type="number" step="100" min="0" value="0"
+                    class="exp-sub-input w-full pl-5 pr-1.5 py-1 text-right font-bold text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-amber-500 outline-none" />
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="mt-2.5 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
             <span>6-Month Emergency Target (6× Living): <strong id="efTargetInline" class="text-slate-700 dark:text-slate-200">₹1,08,000</strong></span>
-            <span id="expStatusTag" class="text-emerald-600 dark:text-emerald-400 font-medium">Lean Overhead (&lt;₹20k)</span>
+            <span id="expStatusTag" class="text-emerald-600 dark:text-emerald-400 font-medium">Lean Overhead (≤₹20k)</span>
           </div>
         </div>
 
-        <!-- 3. SLIDER: Emergency Fund -->
+        <!-- 4. SLIDER: Emergency Fund -->
         <div id="card-emergency" class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm transition-all">
           <div class="flex items-center justify-between gap-2 mb-3">
             <div class="flex items-center gap-2.5">
@@ -279,7 +366,7 @@
           </div>
         </div>
 
-        <!-- 4. SLIDER: Long-Term Investment (All Sub-Baskets Editable) -->
+        <!-- 5. SLIDER: Long-Term Investment (All Sub-Baskets Editable) -->
         <div id="card-investment" class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm transition-all">
           <div class="flex items-center justify-between gap-2 mb-3">
             <div class="flex items-center gap-2.5">
@@ -363,7 +450,7 @@
           </div>
         </div>
 
-        <!-- 5. SLIDER: Wishlist & Discretionary -->
+        <!-- 6. SLIDER: Wishlist & Discretionary -->
         <div id="card-wishlist" class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm transition-all">
           <div class="flex items-center justify-between gap-2 mb-3">
             <div class="flex items-center gap-2.5">
@@ -433,9 +520,9 @@
           </div>
 
           <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">6-Month Wishlist Fund</div>
-            <div id="kpiWishlist" class="text-xl sm:text-2xl font-extrabold text-violet-600 dark:text-violet-400 mt-1">₹60,000</div>
-            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Debt-free gadget/travel fund</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Savings Account Remainder</div>
+            <div id="kpiSavingsAcc" class="text-xl sm:text-2xl font-extrabold text-sky-600 dark:text-sky-400 mt-1">₹0</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Intact monthly bank surplus</div>
           </div>
         </div>
 
@@ -484,13 +571,21 @@
         totalIncome: 70000,
         phase: 1,
         emi: PHASE1_EMI,
+        savingsAccount: 0,
         expenditure: 18000,
+        expBreakdown: {
+          rent: 0,
+          food: 0,
+          groceries: 0,
+          commuteBills: 0
+        },
         emergency: 19000,
         investment: 16883,
         wishlist: 10000,
         existingSip: 4000,
         ppf: 2500,
         pinned: {
+          savingsAccount: false,
           expenditure: false,
           emergency: false,
           investment: false,
@@ -499,13 +594,16 @@
       };
 
       const MIN_LIMITS = {
-        expenditure: 5000,
+        savingsAccount: 0,
+        expenditure: 0,
         emergency: 0,
         investment: 4000,
         wishlist: 0
       };
 
-      const BASKET_KEYS = ['expenditure', 'emergency', 'investment', 'wishlist'];
+      // Baskets that actively draw from the Savings Account deposit
+      const OUTFLOW_KEYS = ['expenditure', 'emergency', 'investment', 'wishlist'];
+      const ALL_BASKET_KEYS = ['savingsAccount', 'expenditure', 'emergency', 'investment', 'wishlist'];
 
       const PRESETS = {
         balanced: { expenditure: 18000, emergency: 19000, investment: 16883, wishlist: 10000, existingSip: 4000, ppf: 2500 },
@@ -530,89 +628,143 @@
         }, 2600);
       }
 
-      function setBasketValue(changedKey, rawNewValue) {
-        // Keep investment floor synced with current Existing MF SIP
-        MIN_LIMITS.investment = state.existingSip;
+      // Redistributes a given pool across a set of unpinned keys while respecting minimum floors
+      function distributePoolAcrossKeys(keysToAdjust, targetSum) {
+        if (keysToAdjust.length === 0) return;
 
-        const availablePool = state.totalIncome - state.emi;
-
-        let pinnedSum = 0;
-        let adjustableKeys = [];
-        BASKET_KEYS.forEach((k) => {
-          if (k === changedKey) return;
-          if (state.pinned[k]) {
-            pinnedSum += state[k];
-          } else {
-            adjustableKeys.push(k);
-          }
-        });
-
-        if (adjustableKeys.length === 0) {
-          showToast(`Unpin at least one other basket to rebalance ${formatINR(state.totalIncome)}.`);
-          syncUI();
-          return;
-        }
-
-        const minOthersSum = adjustableKeys.reduce((acc, k) => acc + MIN_LIMITS[k], 0);
-        const maxAllowedForChanged = availablePool - pinnedSum - minOthersSum;
-        const minAllowedForChanged = MIN_LIMITS[changedKey];
-
-        const clampedVal = Math.max(minAllowedForChanged, Math.min(maxAllowedForChanged, Math.round(rawNewValue)));
-        state[changedKey] = clampedVal;
-
-        let remainingToDistribute = availablePool - pinnedSum - clampedVal;
-        const currentAdjustableSum = adjustableKeys.reduce((acc, k) => acc + state[k], 0);
-
+        const minSum = keysToAdjust.reduce((acc, k) => acc + MIN_LIMITS[k], 0);
+        const currentSum = keysToAdjust.reduce((acc, k) => acc + state[k], 0);
         let tempValues = {};
-        if (currentAdjustableSum <= 0) {
-          const extra = remainingToDistribute - minOthersSum;
-          const share = Math.floor(extra / adjustableKeys.length);
-          adjustableKeys.forEach((k) => {
+
+        if (currentSum <= 0) {
+          const extra = Math.max(0, targetSum - minSum);
+          const share = Math.floor(extra / keysToAdjust.length);
+          keysToAdjust.forEach((k) => {
             tempValues[k] = MIN_LIMITS[k] + share;
           });
         } else {
-          let unassignedKeys = [...adjustableKeys];
-          let poolLeft = remainingToDistribute;
+          let unassigned = [...keysToAdjust];
+          let poolLeft = targetSum;
 
-          while (unassignedKeys.length > 0) {
-            const subSum = unassignedKeys.reduce((acc, k) => acc + state[k], 0);
+          while (unassigned.length > 0) {
+            const subSum = unassigned.reduce((acc, k) => acc + state[k], 0);
             let floorHit = false;
 
-            for (let i = 0; i < unassignedKeys.length; i++) {
-              const k = unassignedKeys[i];
+            for (let i = 0; i < unassigned.length; i++) {
+              const k = unassigned[i];
               const proposed = subSum > 0
                 ? Math.round((state[k] / subSum) * poolLeft)
-                : Math.round(poolLeft / unassignedKeys.length);
+                : Math.round(poolLeft / unassigned.length);
 
               if (proposed < MIN_LIMITS[k]) {
                 tempValues[k] = MIN_LIMITS[k];
                 poolLeft -= MIN_LIMITS[k];
-                unassignedKeys.splice(i, 1);
+                unassigned.splice(i, 1);
                 floorHit = true;
                 break;
               }
             }
 
             if (!floorHit) {
-              unassignedKeys.forEach((k) => {
+              unassigned.forEach((k) => {
                 tempValues[k] = subSum > 0
                   ? Math.round((state[k] / subSum) * poolLeft)
-                  : Math.round(poolLeft / unassignedKeys.length);
+                  : Math.round(poolLeft / unassigned.length);
               });
               break;
             }
           }
         }
 
-        adjustableKeys.forEach((k) => {
+        keysToAdjust.forEach((k) => {
           state[k] = tempValues[k];
         });
 
-        const currentTotal = state.emi + BASKET_KEYS.reduce((acc, k) => acc + state[k], 0);
-        const drift = state.totalIncome - currentTotal;
+        const actualSum = keysToAdjust.reduce((acc, k) => acc + state[k], 0);
+        const drift = targetSum - actualSum;
         if (drift !== 0) {
-          const targetKey = adjustableKeys.reduce((a, b) => (state[a] >= state[b] ? a : b));
-          state[targetKey] = Math.max(MIN_LIMITS[targetKey], state[targetKey] + drift);
+          const largestKey = keysToAdjust.reduce((a, b) => (state[a] >= state[b] ? a : b));
+          state[largestKey] = Math.max(MIN_LIMITS[largestKey], state[largestKey] + drift);
+        }
+      }
+
+      // Master allocation engine:
+      // Any unallocated remainder naturally stays inside state.savingsAccount unless savingsAccount is pinned or edited directly.
+      function setBasketValue(changedKey, rawNewValue) {
+        MIN_LIMITS.investment = state.existingSip;
+        const availablePool = state.totalIncome - state.emi;
+
+        if (changedKey === 'savingsAccount') {
+          // User directly sets target retained balance in Savings Account; rebalance unpinned outflow baskets
+          let pinnedOutflowSum = 0;
+          let adjustableOutflows = [];
+          OUTFLOW_KEYS.forEach((k) => {
+            if (state.pinned[k]) {
+              pinnedOutflowSum += state[k];
+            } else {
+              adjustableOutflows.push(k);
+            }
+          });
+
+          if (adjustableOutflows.length === 0) {
+            showToast('Unpin at least one outflow basket to change retained Savings Account balance.');
+            syncUI();
+            return;
+          }
+
+          const minOthers = adjustableOutflows.reduce((acc, k) => acc + MIN_LIMITS[k], 0);
+          const maxSavings = Math.max(0, availablePool - pinnedOutflowSum - minOthers);
+          const clampedSavings = Math.max(0, Math.min(maxSavings, Math.round(rawNewValue)));
+
+          state.savingsAccount = clampedSavings;
+          const remainingForOutflows = availablePool - clampedSavings - pinnedOutflowSum;
+          distributePoolAcrossKeys(adjustableOutflows, remainingForOutflows);
+        } else {
+          // User changes an outflow basket (Expenditure, Emergency, Investment, Wishlist)
+          // First, check if Savings Account is unpinned — if so, Savings Account absorbs the surplus/deficit!
+          let pinnedOthersSum = 0;
+          ALL_BASKET_KEYS.forEach((k) => {
+            if (k !== changedKey && state.pinned[k]) {
+              pinnedOthersSum += state[k];
+            }
+          });
+
+          const unpinnedOthersMin = ALL_BASKET_KEYS.reduce(
+            (acc, k) => acc + (k !== changedKey && !state.pinned[k] ? MIN_LIMITS[k] : 0),
+            0
+          );
+
+          const maxAllowed = Math.max(MIN_LIMITS[changedKey], availablePool - pinnedOthersSum - unpinnedOthersMin);
+          const clampedVal = Math.max(MIN_LIMITS[changedKey], Math.min(maxAllowed, Math.round(rawNewValue)));
+          state[changedKey] = clampedVal;
+
+          if (!state.pinned.savingsAccount) {
+            // Savings Account acts as the primary deposit account holding whatever remains intact
+            const otherOutflowsSum = OUTFLOW_KEYS.reduce((acc, k) => acc + state[k], 0);
+            const leftoverInSavings = availablePool - otherOutflowsSum;
+
+            if (leftoverInSavings >= 0) {
+              state.savingsAccount = leftoverInSavings;
+            } else {
+              // Outflows exceeded available pool; Savings Account hits ₹0 and other unpinned outflows scale down
+              state.savingsAccount = 0;
+              const adjustableOtherOutflows = OUTFLOW_KEYS.filter((k) => k !== changedKey && !state.pinned[k]);
+              const pinnedOtherOutflows = OUTFLOW_KEYS.reduce((acc, k) => acc + (k !== changedKey && state.pinned[k] ? state[k] : 0), 0);
+              const poolForOthers = Math.max(0, availablePool - clampedVal - pinnedOtherOutflows);
+              distributePoolAcrossKeys(adjustableOtherOutflows, poolForOthers);
+            }
+          } else {
+            // Savings Account is pinned at a fixed retained target; rebalance remaining unpinned outflows
+            const adjustableOtherOutflows = OUTFLOW_KEYS.filter((k) => k !== changedKey && !state.pinned[k]);
+            if (adjustableOtherOutflows.length === 0) {
+              showToast('Savings Account is pinned. Unpin a basket to rebalance.');
+              syncUI();
+              return;
+            }
+            const pinnedOtherOutflows = OUTFLOW_KEYS.reduce((acc, k) => acc + (k !== changedKey && state.pinned[k] ? state[k] : 0), 0);
+            const poolForOthers = Math.max(0, availablePool - state.savingsAccount - clampedVal - pinnedOtherOutflows);
+            distributePoolAcrossKeys(adjustableOtherOutflows, poolForOthers);
+          }
         }
 
         const maxPpfAllowed = Math.max(0, state.investment - state.existingSip);
@@ -623,37 +775,45 @@
         syncUI();
       }
 
+      // When employer stipend changes, any extra income lands in Savings Account (if unpinned),
+      // or scales baskets down if income drops below current commitments.
       function updateTotalIncome(rawIncome) {
         MIN_LIMITS.investment = state.existingSip;
 
-        const pinnedSum = BASKET_KEYS.reduce((acc, k) => acc + (state.pinned[k] ? state[k] : 0), 0);
-        const unpinnedMinSum = BASKET_KEYS.reduce((acc, k) => acc + (!state.pinned[k] ? MIN_LIMITS[k] : 0), 0);
+        const pinnedSum = ALL_BASKET_KEYS.reduce((acc, k) => acc + (state.pinned[k] ? state[k] : 0), 0);
+        const unpinnedMinSum = ALL_BASKET_KEYS.reduce((acc, k) => acc + (!state.pinned[k] ? MIN_LIMITS[k] : 0), 0);
         const minRequiredIncome = state.emi + pinnedSum + unpinnedMinSum;
 
         if (rawIncome < minRequiredIncome) {
-          showToast(`Minimum income required for current locks/floors is ${formatINR(minRequiredIncome)}`);
+          showToast(`Minimum stipend required for active locks/floors is ${formatINR(minRequiredIncome)}`);
         }
 
         const newIncome = Math.max(minRequiredIncome, Math.round(rawIncome));
-        const oldAvailablePool = state.totalIncome - state.emi - pinnedSum;
-        const newAvailablePool = newIncome - state.emi - pinnedSum;
         state.totalIncome = newIncome;
+        const availablePool = newIncome - state.emi;
 
-        if (oldAvailablePool > 0) {
-          const scaleRatio = newAvailablePool / oldAvailablePool;
-          BASKET_KEYS.forEach((k) => {
-            if (!state.pinned[k]) {
-              state[k] = Math.max(MIN_LIMITS[k], Math.round(state[k] * scaleRatio));
-            }
-          });
-        }
-
-        const anchorKey = BASKET_KEYS.find((k) => !state.pinned[k]);
-        if (anchorKey) {
-          setBasketValue(anchorKey, state[anchorKey]);
+        if (!state.pinned.savingsAccount) {
+          const outflowsSum = OUTFLOW_KEYS.reduce((acc, k) => acc + state[k], 0);
+          if (availablePool >= outflowsSum) {
+            state.savingsAccount = availablePool - outflowsSum;
+          } else {
+            state.savingsAccount = 0;
+            const adjustableOutflows = OUTFLOW_KEYS.filter((k) => !state.pinned[k]);
+            const pinnedOutflows = OUTFLOW_KEYS.reduce((acc, k) => acc + (state.pinned[k] ? state[k] : 0), 0);
+            distributePoolAcrossKeys(adjustableOutflows, Math.max(0, availablePool - pinnedOutflows));
+          }
         } else {
-          syncUI();
+          const adjustableOutflows = OUTFLOW_KEYS.filter((k) => !state.pinned[k]);
+          const pinnedOutflows = OUTFLOW_KEYS.reduce((acc, k) => acc + (state.pinned[k] ? state[k] : 0), 0);
+          distributePoolAcrossKeys(adjustableOutflows, Math.max(0, availablePool - state.savingsAccount - pinnedOutflows));
         }
+
+        const maxPpfAllowed = Math.max(0, state.investment - state.existingSip);
+        if (state.ppf > maxPpfAllowed) {
+          state.ppf = maxPpfAllowed;
+        }
+
+        syncUI();
       }
 
       let donutChart = null;
@@ -669,6 +829,7 @@
           type: 'doughnut',
           data: {
             labels: [
+              'Savings Account (Remainder)',
               'Expenditure (Living)',
               'Emergency Fund',
               'Existing MF SIP',
@@ -677,14 +838,15 @@
               'Loan EMI (Fixed)'
             ],
             datasets: [{
-              data: [18000, 19000, 4000, 12883, 10000, 6117],
+              data: [0, 18000, 19000, 4000, 12883, 10000, 6117],
               backgroundColor: [
-                '#f59e0b',
-                '#10b981',
-                '#4338ca',
-                '#6366f1',
-                '#8b5cf6',
-                '#f43f5e'
+                '#0ea5e9', // Sky Blue - Savings Account
+                '#f59e0b', // Amber - Expenditure
+                '#10b981', // Emerald - Emergency
+                '#4338ca', // Deep Indigo - Existing MF SIP
+                '#6366f1', // Indigo - Equity/ETFs + PPF
+                '#8b5cf6', // Violet - Wishlist
+                '#f43f5e'  // Rose - Loan EMI
               ],
               borderWidth: 2,
               borderColor: isDark ? '#0f172a' : '#ffffff',
@@ -705,7 +867,7 @@
                 callbacks: {
                   label: function (ctx) {
                     const val = ctx.raw || 0;
-                    const pct = ((val / state.totalIncome) * 100).toFixed(1);
+                    const pct = state.totalIncome > 0 ? ((val / state.totalIncome) * 100).toFixed(1) : '0.0';
                     return ` ${ctx.label}: ${formatINR(val)} (${pct}%)`;
                   }
                 }
@@ -824,8 +986,11 @@
         incomeSlider.value = state.totalIncome;
         document.getElementById('input-totalIncome').value = state.totalIncome;
 
+        // EMI Card
         document.getElementById('emiDisplay').textContent = formatINR(state.emi);
-        document.getElementById('emiPctDisplay').textContent = ((state.emi / state.totalIncome) * 100).toFixed(1) + '%';
+        document.getElementById('emiPctDisplay').textContent = state.totalIncome > 0
+          ? ((state.emi / state.totalIncome) * 100).toFixed(1) + '%'
+          : '0.0%';
 
         if (state.phase === 1) {
           document.getElementById('emiBadge').textContent = "Fixed Anchor • Ends Sep '27";
@@ -835,8 +1000,9 @@
           document.getElementById('emiSubtitle').textContent = "₹6,117 freed up and automatically deployed into your investment basket";
         }
 
-        const dynamicPoolMax = Math.max(5000, state.totalIncome - state.emi);
-        BASKET_KEYS.forEach((k) => {
+        // All 5 Interactive Baskets (Savings Account + 4 Outflow Baskets)
+        const dynamicPoolMax = Math.max(0, state.totalIncome - state.emi);
+        ALL_BASKET_KEYS.forEach((k) => {
           const val = state[k];
           const slider = document.getElementById(`slider-${k}`);
           const input = document.getElementById(`input-${k}`);
@@ -851,7 +1017,9 @@
 
           slider.value = val;
           input.value = val;
-          pct.textContent = ((val / state.totalIncome) * 100).toFixed(1) + '%';
+          pct.textContent = state.totalIncome > 0
+            ? ((val / state.totalIncome) * 100).toFixed(1) + '%'
+            : '0.0%';
 
           slider.disabled = state.pinned[k];
           input.disabled = state.pinned[k];
@@ -862,7 +1030,34 @@
           }
         });
 
-        // Update Editable Investment Sub-Baskets
+        // Savings Account Metadata
+        const totalOutflows = state.emi + OUTFLOW_KEYS.reduce((acc, k) => acc + state[k], 0);
+        document.getElementById('totalAllocatedInline').textContent = formatINR(totalOutflows);
+        document.getElementById('savingsOneYrInline').textContent = formatINR(state.savingsAccount * 12);
+        document.getElementById('kpiSavingsAcc').textContent = formatINR(state.savingsAccount);
+
+        // Expenditure Sub-Categories Sync
+        const subRent = document.getElementById('expSub-rent');
+        const subFood = document.getElementById('expSub-food');
+        const subGroceries = document.getElementById('expSub-groceries');
+        const subCommute = document.getElementById('expSub-commuteBills');
+
+        subRent.value = state.expBreakdown.rent;
+        subFood.value = state.expBreakdown.food;
+        subGroceries.value = state.expBreakdown.groceries;
+        subCommute.value = state.expBreakdown.commuteBills;
+
+        subRent.disabled = state.pinned.expenditure;
+        subFood.disabled = state.pinned.expenditure;
+        subGroceries.disabled = state.pinned.expenditure;
+        subCommute.disabled = state.pinned.expenditure;
+
+        const itemizedExpSum = state.expBreakdown.rent + state.expBreakdown.food + state.expBreakdown.groceries + state.expBreakdown.commuteBills;
+        document.getElementById('expSubSumBadge').textContent = itemizedExpSum > 0
+          ? `Itemized Total: ${formatINR(itemizedExpSum)}`
+          : 'Itemized: ₹0 (Unassigned)';
+
+        // Editable Investment Sub-Baskets
         document.getElementById('mfFloorBadge').textContent = `Min ${formatINR(state.existingSip)} MF SIP`;
 
         const maxPpf = Math.max(0, state.investment - state.existingSip);
@@ -894,6 +1089,7 @@
           ppfWarn.classList.add('hidden');
         }
 
+        // Milestones & KPIs
         const efTarget = state.expenditure * 6;
         const efMonths = state.emergency > 0 ? (efTarget / state.emergency).toFixed(1) : '∞';
         const efSixMo = state.emergency * 6;
@@ -913,15 +1109,19 @@
 
         document.getElementById('kpiEfMonths').textContent = state.emergency > 0 ? `${efMonths} mos` : '∞ mos';
         document.getElementById('kpiEfTarget').textContent = `Target: ${formatINR(efTarget)} (6× Exp)`;
-        document.getElementById('kpiWishlist').textContent = formatINR(wishSixMo);
 
-        const totalWealthBuilding = state.emergency + state.investment;
-        const wealthPct = ((totalWealthBuilding / state.totalIncome) * 100).toFixed(1);
+        // Center Savings/Investment Rate (Includes Savings Account Remainder + Emergency Fund + Long-Term Investment)
+        const totalWealthBuilding = state.savingsAccount + state.emergency + state.investment;
+        const wealthPct = state.totalIncome > 0
+          ? ((totalWealthBuilding / state.totalIncome) * 100).toFixed(1)
+          : '0.0';
         document.getElementById('centerSavingsRate').textContent = `${wealthPct}% Saved/Invested`;
 
+        // Update Donut Chart
         const newInvestCombined = Math.max(0, state.investment - state.existingSip);
         if (donutChart) {
           donutChart.data.datasets[0].data = [
+            state.savingsAccount,
             state.expenditure,
             state.emergency,
             state.existingSip,
@@ -933,6 +1133,7 @@
         }
 
         const legendItems = [
+          { label: 'Savings Account', val: state.savingsAccount, color: 'bg-sky-500' },
           { label: 'Expenditure', val: state.expenditure, color: 'bg-amber-500' },
           { label: 'Emergency Fund', val: state.emergency, color: 'bg-emerald-500' },
           { label: 'Existing MF SIP', val: state.existingSip, color: 'bg-indigo-700' },
@@ -952,6 +1153,7 @@
           </div>
         `).join('');
 
+        // Update 5-Year Projection Chart
         const { yearlyPrincipal, yearlyCorpus } = calculate5YearProjection();
         if (projChart) {
           projChart.data.datasets[0].data = yearlyPrincipal;
@@ -976,7 +1178,7 @@
           }
         });
 
-        BASKET_KEYS.forEach((k) => {
+        ALL_BASKET_KEYS.forEach((k) => {
           const slider = document.getElementById(`slider-${k}`);
           const input = document.getElementById(`input-${k}`);
 
@@ -994,6 +1196,25 @@
           });
         });
 
+        // Expenditure Sub-Category Inputs (Rent, Food, Groceries, Commute & Bills)
+        const subMap = {
+          'expSub-rent': 'rent',
+          'expSub-food': 'food',
+          'expSub-groceries': 'groceries',
+          'expSub-commuteBills': 'commuteBills'
+        };
+
+        Object.keys(subMap).forEach((elId) => {
+          document.getElementById(elId).addEventListener('change', (e) => {
+            const prop = subMap[elId];
+            const rawVal = parseFloat(e.target.value);
+            state.expBreakdown[prop] = (!isNaN(rawVal) && rawVal >= 0) ? Math.round(rawVal) : 0;
+
+            const newExpTotal = state.expBreakdown.rent + state.expBreakdown.food + state.expBreakdown.groceries + state.expBreakdown.commuteBills;
+            setBasketValue('expenditure', newExpTotal);
+          });
+        });
+
         // Editable Existing MF SIP Input
         document.getElementById('input-existingSip').addEventListener('change', (e) => {
           const rawVal = parseFloat(e.target.value);
@@ -1001,9 +1222,9 @@
             syncUI();
             return;
           }
-          const pinnedSum = BASKET_KEYS.reduce((acc, k) => acc + (k !== 'investment' && state.pinned[k] ? state[k] : 0), 0);
-          const minOthers = BASKET_KEYS.reduce((acc, k) => acc + (k !== 'investment' && !state.pinned[k] ? MIN_LIMITS[k] : 0), 0);
-          const maxPossibleInv = state.totalIncome - state.emi - pinnedSum - minOthers;
+          const pinnedSum = ALL_BASKET_KEYS.reduce((acc, k) => acc + (k !== 'investment' && state.pinned[k] ? state[k] : 0), 0);
+          const minOthers = ALL_BASKET_KEYS.reduce((acc, k) => acc + (k !== 'investment' && !state.pinned[k] ? MIN_LIMITS[k] : 0), 0);
+          const maxPossibleInv = Math.max(0, state.totalIncome - state.emi - pinnedSum - minOthers);
 
           const newSip = Math.min(Math.round(rawVal), maxPossibleInv);
           state.existingSip = newSip;
@@ -1052,21 +1273,30 @@
           syncUI();
         });
 
+        // Pin / Freeze Buttons
         document.querySelectorAll('.pin-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             const key = btn.getAttribute('data-pin');
             const currentlyPinnedCount = Object.values(state.pinned).filter(Boolean).length;
 
-            if (!state.pinned[key] && currentlyPinnedCount >= 2) {
-              showToast('You can pin at most 2 baskets so the remaining 2 can auto-balance.');
+            if (!state.pinned[key] && currentlyPinnedCount >= 3) {
+              showToast('You can pin at most 3 baskets so the remaining ones can auto-balance.');
               return;
             }
 
             state.pinned[key] = !state.pinned[key];
+            const labelMap = {
+              savingsAccount: 'Savings Account',
+              expenditure: 'Expenditure',
+              emergency: 'Emergency Fund',
+              investment: 'Investment',
+              wishlist: 'Wishlist'
+            };
+
             if (state.pinned[key]) {
               btn.classList.remove('text-slate-400');
               btn.classList.add('bg-slate-800', 'text-white', 'dark:bg-indigo-600', 'border-transparent');
-              showToast(`Pinned ${key.charAt(0).toUpperCase() + key.slice(1)} at ${formatINR(state[key])}`);
+              showToast(`Pinned ${labelMap[key]} at ${formatINR(state[key])}`);
             } else {
               btn.classList.add('text-slate-400');
               btn.classList.remove('bg-slate-800', 'text-white', 'dark:bg-indigo-600', 'border-transparent');
@@ -1109,7 +1339,7 @@
             const p = PRESETS[presetName];
             if (!p) return;
 
-            BASKET_KEYS.forEach((k) => {
+            ALL_BASKET_KEYS.forEach((k) => {
               state.pinned[k] = false;
             });
             document.querySelectorAll('.pin-btn').forEach((pb) => {
@@ -1125,12 +1355,18 @@
             state.existingSip = p.existingSip;
             MIN_LIMITS.investment = state.existingSip;
 
+            // Reset itemized expenditure sub-categories to 0 when applying a macro preset
+            state.expBreakdown = { rent: 0, food: 0, groceries: 0, commuteBills: 0 };
+
             const scale = (state.totalIncome - state.emi) / (70000 - PHASE1_EMI);
-            state.expenditure = Math.max(MIN_LIMITS.expenditure, Math.round(p.expenditure * scale));
+            state.expenditure = Math.round(p.expenditure * scale);
             state.emergency = Math.round(p.emergency * scale);
             state.wishlist = Math.round(p.wishlist * scale);
             state.investment = Math.max(MIN_LIMITS.investment, state.totalIncome - state.emi - state.expenditure - state.emergency - state.wishlist);
             state.ppf = Math.min(p.ppf, Math.max(0, state.investment - state.existingSip));
+
+            const totalOutflows = state.emi + state.expenditure + state.emergency + state.investment + state.wishlist;
+            state.savingsAccount = Math.max(0, state.totalIncome - totalOutflows);
 
             document.querySelectorAll('.preset-btn').forEach((b) => {
               b.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all';
