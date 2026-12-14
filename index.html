@@ -4,11 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Stipend Allocation Simulator & Visualizer</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Chart.js for smooth interactive Donut & Projection charts -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <!-- Inter Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -33,7 +30,6 @@
   </script>
 
   <style>
-    /* Custom range slider styling for clean fintech tactile feel */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -43,7 +39,6 @@
       outline: none;
       transition: background 0.15s ease;
     }
-
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
@@ -56,12 +51,10 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
       transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
-
     input[type="range"]::-webkit-slider-thumb:hover {
       transform: scale(1.12);
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
     }
-
     input[type="range"]::-moz-range-thumb {
       width: 20px;
       height: 20px;
@@ -72,13 +65,10 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
       transition: transform 0.12s ease;
     }
-
     input[type="range"]:disabled {
       opacity: 0.5;
       cursor: not-allowed;
     }
-
-    /* Hide number input spinners */
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
       -webkit-appearance: none;
@@ -91,7 +81,6 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 antialiased">
 
-  <!-- Top Navigation / Header Bar -->
   <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -104,9 +93,7 @@
         </div>
       </div>
 
-      <!-- Phase Switcher & Theme Toggle -->
       <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Phase Toggle Pill -->
         <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700" role="group" aria-label="Repayment Phase Selector">
           <button id="btnPhase1" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm">
             Phase 1: Jan–Sep '27 (₹6,117 EMI)
@@ -116,14 +103,11 @@
           </button>
         </div>
 
-        <!-- Theme Toggle Button -->
         <button id="themeToggle" type="button" title="Toggle Dark/Light Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
-          <!-- Sun Icon -->
           <svg id="iconSun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="5"></circle>
             <path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
           </svg>
-          <!-- Moon Icon -->
           <svg id="iconMoon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
@@ -132,10 +116,8 @@
     </div>
   </header>
 
-  <!-- Main Content Container -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- Top Quick Presets & Auto-Balance Info Bar -->
     <section class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div>
         <div class="flex items-center gap-2">
@@ -163,13 +145,11 @@
       </div>
     </section>
 
-    <!-- Main Interactive Grid: Left Controls (7 cols) + Right Charts & Insights (5 cols) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-      <!-- LEFT COLUMN: Interactive Sliders & Locked Anchors -->
       <div class="lg:col-span-7 space-y-4">
 
-        <!-- 0. MASTER SLIDER: Monthly Stipend / Income -->
+        <!-- MASTER SLIDER: Monthly Stipend / Income -->
         <div class="bg-gradient-to-r from-indigo-600/10 via-violet-600/10 to-indigo-600/5 dark:from-indigo-500/15 dark:via-violet-500/10 dark:to-slate-900 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-indigo-200 dark:border-indigo-800/70 shadow-sm">
           <div class="flex items-center justify-between gap-2 mb-3">
             <div class="flex items-center gap-2.5">
@@ -178,4 +158,909 @@
               </div>
               <div>
                 <h3 class="font-bold text-sm sm:text-base">Monthly Stipend / Income</h3>
-                <p class="text-xs text-slate-500 dark:text-slate
+                <p class="text-xs text-slate-500 dark:text-slate-400">Adjust your total monthly take-home pool</p>
+              </div>
+            </div>
+
+            <div class="relative flex items-center">
+              <span class="absolute left-3 text-xs font-bold text-slate-400">₹</span>
+              <input id="input-totalIncome" type="number" step="500" min="20000" max="500000" value="70000"
+                class="w-32 pl-6 pr-2.5 py-1.5 text-right font-extrabold text-sm rounded-xl bg-white dark:bg-slate-800 border border-indigo-300 dark:border-indigo-700 focus:ring-2 focus:ring-indigo-500 outline-none" />
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <input id="slider-totalIncome" type="range" min="20000" max="300000" step="1000" value="70000" class="text-indigo-600 bg-slate-200 dark:bg-slate-700" />
+            <span class="w-12 text-right text-xs font-bold text-indigo-600 dark:text-indigo-400">100%</span>
+          </div>
+        </div>
+
+        <!-- 1. LOCKED ANCHOR: Loan EMI -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-rose-200/80 dark:border-rose-900/50 shadow-sm relative overflow-hidden">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="font-bold text-sm sm:text-base">Loan EMI Repayment</h3>
+                  <span id="emiBadge" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300">
+                    Fixed Anchor • Ends Sep '27
+                  </span>
+                </div>
+                <p id="emiSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  8 installments of ₹6,117 (Jan–Aug '27) + ₹6,540.42 final EMI on Sep 5, 2027
+                </p>
+              </div>
+            </div>
+
+            <div class="text-right shrink-0">
+              <div id="emiDisplay" class="text-lg sm:text-xl font-extrabold text-rose-600 dark:text-rose-400">₹6,117</div>
+              <div id="emiPctDisplay" class="text-xs font-medium text-slate-400">8.7%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. SLIDER: Expenditure -->
+        <div id="card-expenditure" class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-3.5 h-3.5 rounded-full bg-amber-500 shrink-0"></span>
+              <div>
+                <h3 class="font-bold text-sm sm:text-base">Expenditure (Living & Needs)</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Rent/home share, food, groceries, commute & bills</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" data-pin="expenditure" class="pin-btn p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors" title="Pin/Freeze this basket">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
+                </svg>
+              </button>
+
+              <div class="relative flex items-center">
+                <span class="absolute left-3 text-xs font-bold text-slate-400">₹</span>
+                <input id="input-expenditure" type="number" step="100" min="5000" max="63883" value="18000"
+                  class="w-28 pl-6 pr-2.5 py-1.5 text-right font-bold text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-amber-500 outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <input id="slider-expenditure" type="range" min="5000" max="63883" step="100" value="18000" class="text-amber-500 bg-slate-200 dark:bg-slate-700" />
+            <span id="pct-expenditure" class="w-12 text-right text-xs font-bold text-amber-600 dark:text-amber-400">25.7%</span>
+          </div>
+
+          <div class="mt-2.5 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <span>6-Month Emergency Target (6× Living): <strong id="efTargetInline" class="text-slate-700 dark:text-slate-200">₹1,08,000</strong></span>
+            <span id="expStatusTag" class="text-emerald-600 dark:text-emerald-400 font-medium">Lean Overhead (&lt;₹20k)</span>
+          </div>
+        </div>
+
+        <!-- 3. SLIDER: Emergency Fund -->
+        <div id="card-emergency" class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 shrink-0"></span>
+              <div>
+                <h3 class="font-bold text-sm sm:text-base">Emergency Fund</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Liquid Mutual Fund / Auto-Sweep FD (Starting from ₹0)</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" data-pin="emergency" class="pin-btn p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors" title="Pin/Freeze this basket">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
+                </svg>
+              </button>
+
+              <div class="relative flex items-center">
+                <span class="absolute left-3 text-xs font-bold text-slate-400">₹</span>
+                <input id="input-emergency" type="number" step="100" min="0" max="63883" value="19000"
+                  class="w-28 pl-6 pr-2.5 py-1.5 text-right font-bold text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-emerald-500 outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <input id="slider-emergency" type="range" min="0" max="63883" step="100" value="19000" class="text-emerald-500 bg-slate-200 dark:bg-slate-700" />
+            <span id="pct-emergency" class="w-12 text-right text-xs font-bold text-emerald-600 dark:text-emerald-400">27.1%</span>
+          </div>
+
+          <div class="mt-2.5 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <span>Time to full 6-month buffer: <strong id="efMonthsInline" class="text-emerald-600 dark:text-emerald-400">5.7 months</strong></span>
+            <span>6-Mo Accumulation: <strong id="efSixMoInline" class="text-slate-700 dark:text-slate-200">₹1,14,000</strong></span>
+          </div>
+        </div>
+
+        <!-- 4. SLIDER: Long-Term Investment -->
+        <div id="card-investment" class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-3.5 h-3.5 rounded-full bg-indigo-600 shrink-0"></span>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="font-bold text-sm sm:text-base">Long-Term Investment</h3>
+                  <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">
+                    Min ₹4,000 Existing SIP Locked
+                  </span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Includes your ₹4,000 existing MF SIP + fresh ETFs/SIPs + optional PPF</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" data-pin="investment" class="pin-btn p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors" title="Pin/Freeze this basket">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
+                </svg>
+              </button>
+
+              <div class="relative flex items-center">
+                <span class="absolute left-3 text-xs font-bold text-slate-400">₹</span>
+                <input id="input-investment" type="number" step="100" min="4000" max="63883" value="16883"
+                  class="w-28 pl-6 pr-2.5 py-1.5 text-right font-bold text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <input id="slider-investment" type="range" min="4000" max="63883" step="100" value="16883" class="text-indigo-600 bg-slate-200 dark:bg-slate-700" />
+            <span id="pct-investment" class="w-12 text-right text-xs font-bold text-indigo-600 dark:text-indigo-400">24.1%</span>
+          </div>
+
+          <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60">
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Existing MF SIP</div>
+                <div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">₹4,000 <span class="text-[10px] text-indigo-500">Fixed</span></div>
+              </div>
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60">
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">New Equity / ETFs</div>
+                <div id="newEquityDisplay" class="text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400">₹10,383</div>
+              </div>
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60">
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">PPF Anchor</div>
+                <div id="ppfAmountDisplay" class="text-xs sm:text-sm font-bold text-cyan-600 dark:text-cyan-400">₹2,500</div>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-3 border border-slate-200/70 dark:border-slate-700/70">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-semibold text-slate-700 dark:text-slate-300">Optional PPF Allocation (Inside Investment)</span>
+                <span id="ppfLimitBadge" class="text-[11px] font-medium text-cyan-700 dark:text-cyan-300">₹30,000/yr (Max ₹1.5L/yr)</span>
+              </div>
+              <input id="slider-ppf" type="range" min="0" max="15000" step="500" value="2500" class="text-cyan-600 bg-slate-200 dark:bg-slate-700" />
+              <p id="ppfWarningText" class="hidden mt-1.5 text-[11px] font-medium text-amber-600 dark:text-amber-400">
+                ⚠️ Exceeds ₹12,500/month (₹1.5 lakh/year statutory PPF limit). Excess deposits earn 0% interest!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. SLIDER: Wishlist & Discretionary -->
+        <div id="card-wishlist" class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-3.5 h-3.5 rounded-full bg-violet-500 shrink-0"></span>
+              <div>
+                <h3 class="font-bold text-sm sm:text-base">Wishlist & Discretionary</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Big-ticket sinking fund, gadgets, travel & dining</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" data-pin="wishlist" class="pin-btn p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors" title="Pin/Freeze this basket">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
+                </svg>
+              </button>
+
+              <div class="relative flex items-center">
+                <span class="absolute left-3 text-xs font-bold text-slate-400">₹</span>
+                <input id="input-wishlist" type="number" step="100" min="0" max="63883" value="10000"
+                  class="w-28 pl-6 pr-2.5 py-1.5 text-right font-bold text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-violet-500 outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <input id="slider-wishlist" type="range" min="0" max="63883" step="100" value="10000" class="text-violet-500 bg-slate-200 dark:bg-slate-700" />
+            <span id="pct-wishlist" class="w-12 text-right text-xs font-bold text-violet-600 dark:text-violet-400">14.3%</span>
+          </div>
+
+          <div class="mt-2.5 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <span>6-Month Wishlist Corpus: <strong id="wishSixMoInline" class="text-violet-600 dark:text-violet-400">₹60,000</strong></span>
+            <span>1-Year Corpus: <strong id="wishOneYrInline" class="text-slate-700 dark:text-slate-200">₹1,20,000</strong></span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Donut Chart, Key Milestones & Wealth Projection -->
+      <div class="lg:col-span-5 space-y-5 lg:sticky lg:top-20">
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="font-bold text-base">Live Stipend Breakdown</h2>
+            <span id="totalCheckBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+              Total: ₹70,000 (100%)
+            </span>
+          </div>
+
+          <div class="relative h-64 sm:h-72 w-full flex items-center justify-center my-2">
+            <canvas id="allocationChart"></canvas>
+            <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Monthly Stipend</span>
+              <span id="donutCenterIncome" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">₹70,000</span>
+              <span id="centerSavingsRate" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">51.3% Saved/Invested</span>
+            </div>
+          </div>
+
+          <div id="customLegend" class="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Emergency Buffer Goal</div>
+            <div id="kpiEfMonths" class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">5.7 mos</div>
+            <div id="kpiEfTarget" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Target: ₹1,08,000 (6× Exp)</div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">6-Month Wishlist Fund</div>
+            <div id="kpiWishlist" class="text-xl sm:text-2xl font-extrabold text-violet-600 dark:text-violet-400 mt-1">₹60,000</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Debt-free gadget/travel fund</div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="font-bold text-sm">5-Year Wealth Projection</h3>
+            <span class="text-[11px] font-medium text-indigo-600 dark:text-indigo-400">12% Equity • 7.1% PPF</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">
+            Includes automatic <strong class="text-slate-700 dark:text-slate-200">+₹6,117/mo</strong> investment step-up after your loan ends in Sep '27.
+          </p>
+
+          <div class="h-44 w-full">
+            <canvas id="projectionChart"></canvas>
+          </div>
+
+          <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+            <div>
+              <span class="text-slate-500 dark:text-slate-400">1-Year Corpus:</span>
+              <strong id="corpus1Yr" class="text-slate-800 dark:text-slate-100 ml-1">₹2,34,000</strong>
+            </div>
+            <div>
+              <span class="text-slate-500 dark:text-slate-400">5-Year Corpus:</span>
+              <strong id="corpus5Yr" class="text-indigo-600 dark:text-indigo-400 ml-1 text-sm">₹17,85,000</strong>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-3">
+    <div class="bg-slate-900 dark:bg-slate-800 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+      <span id="toastMessage">Notice</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const MIN_EXISTING_SIP = 4000;
+      const PHASE1_EMI = 6117;
+      const PHASE2_EMI = 0;
+
+      const state = {
+        totalIncome: 70000,
+        phase: 1,
+        emi: PHASE1_EMI,
+        expenditure: 18000,
+        emergency: 19000,
+        investment: 16883,
+        wishlist: 10000,
+        ppf: 2500,
+        pinned: {
+          expenditure: false,
+          emergency: false,
+          investment: false,
+          wishlist: false,
+        }
+      };
+
+      const MIN_LIMITS = {
+        expenditure: 5000,
+        emergency: 0,
+        investment: MIN_EXISTING_SIP,
+        wishlist: 0
+      };
+
+      const BASKET_KEYS = ['expenditure', 'emergency', 'investment', 'wishlist'];
+
+      const PRESETS = {
+        balanced: { expenditure: 18000, emergency: 19000, investment: 16883, wishlist: 10000, ppf: 2500 },
+        emergency: { expenditure: 16000, emergency: 28000, investment: 13883, wishlist: 6000, ppf: 1500 },
+        equity: { expenditure: 17000, emergency: 12000, investment: 27883, wishlist: 7000, ppf: 2500 },
+        wishlist: { expenditure: 18000, emergency: 14000, investment: 14883, wishlist: 17000, ppf: 2000 }
+      };
+
+      function formatINR(num) {
+        return '₹' + Math.round(num).toLocaleString('en-IN');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const box = document.getElementById('toastBox');
+        const text = document.getElementById('toastMessage');
+        text.textContent = msg;
+        box.classList.remove('opacity-0', 'translate-y-3');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          box.classList.add('opacity-0', 'translate-y-3');
+        }, 2600);
+      }
+
+      function setBasketValue(changedKey, rawNewValue) {
+        const availablePool = state.totalIncome - state.emi;
+
+        let pinnedSum = 0;
+        let adjustableKeys = [];
+        BASKET_KEYS.forEach((k) => {
+          if (k === changedKey) return;
+          if (state.pinned[k]) {
+            pinnedSum += state[k];
+          } else {
+            adjustableKeys.push(k);
+          }
+        });
+
+        if (adjustableKeys.length === 0) {
+          showToast(`Unpin at least one other basket to rebalance ${formatINR(state.totalIncome)}.`);
+          syncUI();
+          return;
+        }
+
+        const minOthersSum = adjustableKeys.reduce((acc, k) => acc + MIN_LIMITS[k], 0);
+        const maxAllowedForChanged = availablePool - pinnedSum - minOthersSum;
+        const minAllowedForChanged = MIN_LIMITS[changedKey];
+
+        const clampedVal = Math.max(minAllowedForChanged, Math.min(maxAllowedForChanged, Math.round(rawNewValue)));
+        state[changedKey] = clampedVal;
+
+        let remainingToDistribute = availablePool - pinnedSum - clampedVal;
+        const currentAdjustableSum = adjustableKeys.reduce((acc, k) => acc + state[k], 0);
+
+        let tempValues = {};
+        if (currentAdjustableSum <= 0) {
+          const extra = remainingToDistribute - minOthersSum;
+          const share = Math.floor(extra / adjustableKeys.length);
+          adjustableKeys.forEach((k) => {
+            tempValues[k] = MIN_LIMITS[k] + share;
+          });
+        } else {
+          let unassignedKeys = [...adjustableKeys];
+          let poolLeft = remainingToDistribute;
+
+          while (unassignedKeys.length > 0) {
+            const subSum = unassignedKeys.reduce((acc, k) => acc + state[k], 0);
+            let floorHit = false;
+
+            for (let i = 0; i < unassignedKeys.length; i++) {
+              const k = unassignedKeys[i];
+              const proposed = subSum > 0
+                ? Math.round((state[k] / subSum) * poolLeft)
+                : Math.round(poolLeft / unassignedKeys.length);
+
+              if (proposed < MIN_LIMITS[k]) {
+                tempValues[k] = MIN_LIMITS[k];
+                poolLeft -= MIN_LIMITS[k];
+                unassignedKeys.splice(i, 1);
+                floorHit = true;
+                break;
+              }
+            }
+
+            if (!floorHit) {
+              unassignedKeys.forEach((k) => {
+                tempValues[k] = subSum > 0
+                  ? Math.round((state[k] / subSum) * poolLeft)
+                  : Math.round(poolLeft / unassignedKeys.length);
+              });
+              break;
+            }
+          }
+        }
+
+        adjustableKeys.forEach((k) => {
+          state[k] = tempValues[k];
+        });
+
+        const currentTotal = state.emi + BASKET_KEYS.reduce((acc, k) => acc + state[k], 0);
+        const drift = state.totalIncome - currentTotal;
+        if (drift !== 0) {
+          const targetKey = adjustableKeys.reduce((a, b) => (state[a] >= state[b] ? a : b));
+          state[targetKey] = Math.max(MIN_LIMITS[targetKey], state[targetKey] + drift);
+        }
+
+        const maxPpfAllowed = Math.max(0, state.investment - MIN_EXISTING_SIP);
+        if (state.ppf > maxPpfAllowed) {
+          state.ppf = maxPpfAllowed;
+        }
+
+        syncUI();
+      }
+
+      function updateTotalIncome(rawIncome) {
+        const pinnedSum = BASKET_KEYS.reduce((acc, k) => acc + (state.pinned[k] ? state[k] : 0), 0);
+        const unpinnedMinSum = BASKET_KEYS.reduce((acc, k) => acc + (!state.pinned[k] ? MIN_LIMITS[k] : 0), 0);
+        const minRequiredIncome = state.emi + pinnedSum + unpinnedMinSum;
+
+        if (rawIncome < minRequiredIncome) {
+          showToast(`Minimum income required for current locks/floors is ${formatINR(minRequiredIncome)}`);
+        }
+
+        const newIncome = Math.max(minRequiredIncome, Math.round(rawIncome));
+        const oldAvailablePool = state.totalIncome - state.emi - pinnedSum;
+        const newAvailablePool = newIncome - state.emi - pinnedSum;
+        state.totalIncome = newIncome;
+
+        if (oldAvailablePool > 0) {
+          const scaleRatio = newAvailablePool / oldAvailablePool;
+          BASKET_KEYS.forEach((k) => {
+            if (!state.pinned[k]) {
+              state[k] = Math.max(MIN_LIMITS[k], Math.round(state[k] * scaleRatio));
+            }
+          });
+        }
+
+        const anchorKey = BASKET_KEYS.find((k) => !state.pinned[k]);
+        if (anchorKey) {
+          setBasketValue(anchorKey, state[anchorKey]);
+        } else {
+          syncUI();
+        }
+      }
+
+      let donutChart = null;
+      let projChart = null;
+
+      function initCharts() {
+        const isDark = document.documentElement.classList.contains('dark');
+        const textColor = isDark ? '#cbd5e1' : '#475569';
+        const gridColor = isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(148, 163, 184, 0.2)';
+
+        const ctxDonut = document.getElementById('allocationChart').getContext('2d');
+        donutChart = new Chart(ctxDonut, {
+          type: 'doughnut',
+          data: {
+            labels: [
+              'Expenditure (Living)',
+              'Emergency Fund',
+              'Existing MF SIP (Locked)',
+              'New ETFs & PPF',
+              'Wishlist Budget',
+              'Loan EMI (Fixed)'
+            ],
+            datasets: [{
+              data: [18000, 19000, 4000, 12883, 10000, 6117],
+              backgroundColor: [
+                '#f59e0b',
+                '#10b981',
+                '#4338ca',
+                '#6366f1',
+                '#8b5cf6',
+                '#f43f5e'
+              ],
+              borderWidth: 2,
+              borderColor: isDark ? '#0f172a' : '#ffffff',
+              hoverOffset: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '68%',
+            animation: { duration: 250 },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: isDark ? '#1e293b' : '#0f172a',
+                padding: 12,
+                cornerRadius: 10,
+                callbacks: {
+                  label: function (ctx) {
+                    const val = ctx.raw || 0;
+                    const pct = ((val / state.totalIncome) * 100).toFixed(1);
+                    return ` ${ctx.label}: ${formatINR(val)} (${pct}%)`;
+                  }
+                }
+              }
+            }
+          }
+        });
+
+        const ctxProj = document.getElementById('projectionChart').getContext('2d');
+        projChart = new Chart(ctxProj, {
+          type: 'bar',
+          data: {
+            labels: ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'],
+            datasets: [
+              {
+                label: 'Total Invested Principal',
+                data: [0, 0, 0, 0, 0],
+                backgroundColor: isDark ? 'rgba(99, 102, 241, 0.35)' : 'rgba(99, 102, 241, 0.25)',
+                borderRadius: 6,
+                barPercentage: 0.55
+              },
+              {
+                label: 'Projected Corpus (12% Eq / 7.1% PPF)',
+                data: [0, 0, 0, 0, 0],
+                backgroundColor: '#4f46e5',
+                borderRadius: 6,
+                barPercentage: 0.55
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: { duration: 250 },
+            plugins: {
+              legend: {
+                display: true,
+                position: 'bottom',
+                labels: { color: textColor, boxWidth: 10, font: { size: 11 } }
+              },
+              tooltip: {
+                backgroundColor: isDark ? '#1e293b' : '#0f172a',
+                padding: 10,
+                cornerRadius: 10,
+                callbacks: {
+                  label: function (ctx) {
+                    return ` ${ctx.dataset.label}: ${formatINR(ctx.raw)}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: textColor, font: { size: 11 } }
+              },
+              y: {
+                grid: { color: gridColor },
+                ticks: {
+                  color: textColor,
+                  font: { size: 10 },
+                  callback: function (val) {
+                    if (val >= 100000) return '₹' + (val / 100000).toFixed(1) + 'L';
+                    return '₹' + (val / 1000).toFixed(0) + 'k';
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      function calculate5YearProjection() {
+        const equityMonthlyRate = Math.pow(1.12, 1 / 12) - 1;
+        const ppfMonthlyRate = Math.pow(1.071, 1 / 12) - 1;
+
+        let equityBalance = 0;
+        let ppfBalance = 0;
+        let totalPrincipal = 0;
+
+        const yearlyPrincipal = [];
+        const yearlyCorpus = [];
+
+        for (let m = 1; m <= 60; m++) {
+          const extraFromLoanEnd = (state.phase === 1 && m > 9) ? PHASE1_EMI : 0;
+          const activeMonthlyInvestment = state.investment + extraFromLoanEnd;
+
+          const monthlyPpf = Math.min(state.ppf, Math.max(0, activeMonthlyInvestment - MIN_EXISTING_SIP));
+          const monthlyEquity = activeMonthlyInvestment - monthlyPpf;
+
+          equityBalance = (equityBalance + monthlyEquity) * (1 + equityMonthlyRate);
+          ppfBalance = (ppfBalance + monthlyPpf) * (1 + ppfMonthlyRate);
+          totalPrincipal += activeMonthlyInvestment;
+
+          if (m % 12 === 0) {
+            yearlyPrincipal.push(Math.round(totalPrincipal));
+            yearlyCorpus.push(Math.round(equityBalance + ppfBalance));
+          }
+        }
+
+        return { yearlyPrincipal, yearlyCorpus };
+      }
+
+      function syncUI() {
+        document.getElementById('headerIncomeDisplay').textContent = formatINR(state.totalIncome);
+        document.getElementById('infoBarIncomeDisplay').textContent = formatINR(state.totalIncome);
+        document.getElementById('donutCenterIncome').textContent = formatINR(state.totalIncome);
+        document.getElementById('totalCheckBadge').textContent = `Total: ${formatINR(state.totalIncome)} (100%)`;
+
+        const incomeSlider = document.getElementById('slider-totalIncome');
+        if (state.totalIncome > parseFloat(incomeSlider.max)) {
+          incomeSlider.max = state.totalIncome;
+        }
+        incomeSlider.value = state.totalIncome;
+        document.getElementById('input-totalIncome').value = state.totalIncome;
+
+        document.getElementById('emiDisplay').textContent = formatINR(state.emi);
+        document.getElementById('emiPctDisplay').textContent = ((state.emi / state.totalIncome) * 100).toFixed(1) + '%';
+
+        if (state.phase === 1) {
+          document.getElementById('emiBadge').textContent = "Fixed Anchor • Ends Sep '27";
+          document.getElementById('emiSubtitle').textContent = "8 installments of ₹6,117 (Jan–Aug '27) + ₹6,540.42 final EMI on Sep 5, 2027";
+        } else {
+          document.getElementById('emiBadge').textContent = "Loan Paid Off • Oct '27+";
+          document.getElementById('emiSubtitle').textContent = "₹6,117 freed up and automatically deployed into your investment basket";
+        }
+
+        const dynamicPoolMax = Math.max(5000, state.totalIncome - state.emi);
+        BASKET_KEYS.forEach((k) => {
+          const val = state[k];
+          const slider = document.getElementById(`slider-${k}`);
+          const input = document.getElementById(`input-${k}`);
+          const pct = document.getElementById(`pct-${k}`);
+          const card = document.getElementById(`card-${k}`);
+
+          const maxBound = Math.max(MIN_LIMITS[k], dynamicPoolMax);
+          slider.max = maxBound;
+          input.max = maxBound;
+
+          slider.value = val;
+          input.value = val;
+          pct.textContent = ((val / state.totalIncome) * 100).toFixed(1) + '%';
+
+          slider.disabled = state.pinned[k];
+          input.disabled = state.pinned[k];
+          if (state.pinned[k]) {
+            card.classList.add('ring-2', 'ring-slate-400/50', 'dark:ring-slate-600');
+          } else {
+            card.classList.remove('ring-2', 'ring-slate-400/50', 'dark:ring-slate-600');
+          }
+        });
+
+        const maxPpf = Math.max(0, state.investment - MIN_EXISTING_SIP);
+        const ppfSlider = document.getElementById('slider-ppf');
+        ppfSlider.max = Math.min(15000, maxPpf);
+        ppfSlider.value = state.ppf;
+
+        const newEquityAmount = Math.max(0, state.investment - MIN_EXISTING_SIP - state.ppf);
+        document.getElementById('newEquityDisplay').textContent = formatINR(newEquityAmount);
+        document.getElementById('ppfAmountDisplay').textContent = formatINR(state.ppf);
+
+        const annualPpf = state.ppf * 12;
+        document.getElementById('ppfLimitBadge').textContent = `${formatINR(annualPpf)}/yr (Max ₹1.5L/yr)`;
+        const ppfWarn = document.getElementById('ppfWarningText');
+        if (state.ppf > 12500) {
+          ppfWarn.classList.remove('hidden');
+        } else {
+          ppfWarn.classList.add('hidden');
+        }
+
+        const efTarget = state.expenditure * 6;
+        const efMonths = state.emergency > 0 ? (efTarget / state.emergency).toFixed(1) : '∞';
+        const efSixMo = state.emergency * 6;
+        const wishSixMo = state.wishlist * 6;
+        const wishOneYr = state.wishlist * 12;
+
+        document.getElementById('efTargetInline').textContent = formatINR(efTarget);
+        document.getElementById('expStatusTag').textContent = state.expenditure <= 20000
+          ? 'Lean Overhead (≤₹20k)'
+          : 'Moderate Overhead (>₹20k)';
+
+        document.getElementById('efMonthsInline').textContent = state.emergency > 0 ? `${efMonths} months` : 'Not funded';
+        document.getElementById('efSixMoInline').textContent = formatINR(efSixMo);
+
+        document.getElementById('wishSixMoInline').textContent = formatINR(wishSixMo);
+        document.getElementById('wishOneYrInline').textContent = formatINR(wishOneYr);
+
+        document.getElementById('kpiEfMonths').textContent = state.emergency > 0 ? `${efMonths} mos` : '∞ mos';
+        document.getElementById('kpiEfTarget').textContent = `Target: ${formatINR(efTarget)} (6× Exp)`;
+        document.getElementById('kpiWishlist').textContent = formatINR(wishSixMo);
+
+        const totalWealthBuilding = state.emergency + state.investment;
+        const wealthPct = ((totalWealthBuilding / state.totalIncome) * 100).toFixed(1);
+        document.getElementById('centerSavingsRate').textContent = `${wealthPct}% Saved/Invested`;
+
+        const newInvestCombined = Math.max(0, state.investment - MIN_EXISTING_SIP);
+        if (donutChart) {
+          donutChart.data.datasets[0].data = [
+            state.expenditure,
+            state.emergency,
+            MIN_EXISTING_SIP,
+            newInvestCombined,
+            state.wishlist,
+            state.emi
+          ];
+          donutChart.update();
+        }
+
+        const legendItems = [
+          { label: 'Expenditure', val: state.expenditure, color: 'bg-amber-500' },
+          { label: 'Emergency Fund', val: state.emergency, color: 'bg-emerald-500' },
+          { label: 'Existing MF SIP', val: MIN_EXISTING_SIP, color: 'bg-indigo-700' },
+          { label: 'New ETFs + PPF', val: newInvestCombined, color: 'bg-indigo-500' },
+          { label: 'Wishlist', val: state.wishlist, color: 'bg-violet-500' },
+          { label: 'Loan EMI', val: state.emi, color: 'bg-rose-500' }
+        ];
+
+        const legendEl = document.getElementById('customLegend');
+        legendEl.innerHTML = legendItems.map((item) => `
+          <div class="flex items-center justify-between px-2 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/60">
+            <div class="flex items-center gap-1.5 truncate">
+              <span class="w-2.5 h-2.5 rounded-full ${item.color} shrink-0"></span>
+              <span class="truncate text-slate-600 dark:text-slate-300">${item.label}</span>
+            </div>
+            <span class="font-bold text-slate-800 dark:text-slate-100 ml-1">${formatINR(item.val)}</span>
+          </div>
+        `).join('');
+
+        const { yearlyPrincipal, yearlyCorpus } = calculate5YearProjection();
+        if (projChart) {
+          projChart.data.datasets[0].data = yearlyPrincipal;
+          projChart.data.datasets[1].data = yearlyCorpus;
+          projChart.update();
+        }
+        document.getElementById('corpus1Yr').textContent = formatINR(yearlyCorpus[0]);
+        document.getElementById('corpus5Yr').textContent = formatINR(yearlyCorpus[4]);
+      }
+
+      function bindEvents() {
+        document.getElementById('slider-totalIncome').addEventListener('input', (e) => {
+          updateTotalIncome(parseFloat(e.target.value));
+        });
+
+        document.getElementById('input-totalIncome').addEventListener('change', (e) => {
+          const val = parseFloat(e.target.value);
+          if (!isNaN(val)) {
+            updateTotalIncome(val);
+          } else {
+            syncUI();
+          }
+        });
+
+        BASKET_KEYS.forEach((k) => {
+          const slider = document.getElementById(`slider-${k}`);
+          const input = document.getElementById(`input-${k}`);
+
+          slider.addEventListener('input', (e) => {
+            setBasketValue(k, parseFloat(e.target.value));
+          });
+
+          input.addEventListener('change', (e) => {
+            const val = parseFloat(e.target.value);
+            if (!isNaN(val)) {
+              setBasketValue(k, val);
+            } else {
+              syncUI();
+            }
+          });
+        });
+
+        document.getElementById('slider-ppf').addEventListener('input', (e) => {
+          state.ppf = parseFloat(e.target.value) || 0;
+          syncUI();
+        });
+
+        document.querySelectorAll('.pin-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-pin');
+            const currentlyPinnedCount = Object.values(state.pinned).filter(Boolean).length;
+
+            if (!state.pinned[key] && currentlyPinnedCount >= 2) {
+              showToast('You can pin at most 2 baskets so the remaining 2 can auto-balance.');
+              return;
+            }
+
+            state.pinned[key] = !state.pinned[key];
+            if (state.pinned[key]) {
+              btn.classList.remove('text-slate-400');
+              btn.classList.add('bg-slate-800', 'text-white', 'dark:bg-indigo-600', 'border-transparent');
+              showToast(`Pinned ${key.charAt(0).toUpperCase() + key.slice(1)} at ${formatINR(state[key])}`);
+            } else {
+              btn.classList.add('text-slate-400');
+              btn.classList.remove('bg-slate-800', 'text-white', 'dark:bg-indigo-600', 'border-transparent');
+            }
+            syncUI();
+          });
+        });
+
+        const btnP1 = document.getElementById('btnPhase1');
+        const btnP2 = document.getElementById('btnPhase2');
+
+        btnP1.addEventListener('click', () => {
+          if (state.phase === 1) return;
+          state.phase = 1;
+          state.emi = PHASE1_EMI;
+
+          setBasketValue('investment', Math.max(MIN_EXISTING_SIP, state.investment - PHASE1_EMI));
+
+          btnP1.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm';
+          btnP2.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+          showToast('Switched to Phase 1: ₹6,117 monthly EMI locked');
+        });
+
+        btnP2.addEventListener('click', () => {
+          if (state.phase === 2) return;
+          state.phase = 2;
+          state.emi = PHASE2_EMI;
+
+          state.investment += PHASE1_EMI;
+          syncUI();
+
+          btnP2.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all bg-white dark:bg-slate-700 text-emerald-600 dark:text-emerald-300 shadow-sm';
+          btnP1.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+          showToast('Switched to Phase 2 (Oct 2027+): +₹6,117 shifted to Investments!');
+        });
+
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const presetName = btn.getAttribute('data-preset');
+            const p = PRESETS[presetName];
+            if (!p) return;
+
+            BASKET_KEYS.forEach((k) => {
+              state.pinned[k] = false;
+            });
+            document.querySelectorAll('.pin-btn').forEach((pb) => {
+              pb.classList.add('text-slate-400');
+              pb.classList.remove('bg-slate-800', 'text-white', 'dark:bg-indigo-600', 'border-transparent');
+            });
+
+            state.phase = 1;
+            state.emi = PHASE1_EMI;
+            btnP1.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm';
+            btnP2.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+
+            const scale = (state.totalIncome - state.emi) / (70000 - PHASE1_EMI);
+            state.expenditure = Math.max(MIN_LIMITS.expenditure, Math.round(p.expenditure * scale));
+            state.emergency = Math.round(p.emergency * scale);
+            state.wishlist = Math.round(p.wishlist * scale);
+            state.investment = Math.max(MIN_LIMITS.investment, state.totalIncome - state.emi - state.expenditure - state.emergency - state.wishlist);
+            state.ppf = Math.min(p.ppf, Math.max(0, state.investment - MIN_EXISTING_SIP));
+
+            document.querySelectorAll('.preset-btn').forEach((b) => {
+              b.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all';
+            });
+            btn.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 transition-all';
+
+            syncUI();
+          });
+        });
+
+        document.getElementById('themeToggle').addEventListener('click', () => {
+          document.documentElement.classList.toggle('dark');
+          if (donutChart) donutChart.destroy();
+          if (projChart) projChart.destroy();
+          initCharts();
+          syncUI();
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.classList.add('dark');
+        }
+        initCharts();
+        bindEvents();
+        syncUI();
+      });
+    })();
+  </script>
+</body>
+</html>
