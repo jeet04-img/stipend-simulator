@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stipend Allocation Simulator & Visualizer</title>
+  <title>Stipend Planner & Personal Finance Tracker</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1396,5 +1396,120 @@
       });
     })();
   </script>
+
+
+  <!-- PERSONAL FINANCE TRACKER: transaction ledger + goal portfolios -->
+  <style>
+    #financeTracker { scroll-margin-top: 90px; }
+    .ft-card { background: white; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1rem; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+    .dark .ft-card { background:#0f172a; border-color:#1e293b; }
+    .ft-input { width:100%; border:1px solid #cbd5e1; border-radius:.65rem; padding:.6rem .7rem; background:white; color:#0f172a; font-size:.85rem; }
+    .dark .ft-input { background:#1e293b; border-color:#334155; color:#f8fafc; }
+    .ft-label { display:block; font-size:.72rem; font-weight:600; color:#64748b; margin-bottom:.35rem; }
+    .dark .ft-label { color:#94a3b8; }
+    .ft-btn { border-radius:.7rem; padding:.62rem .9rem; font-size:.78rem; font-weight:700; }
+    .ft-bar { height:8px; background:#e2e8f0; border-radius:99px; overflow:hidden; }
+    .dark .ft-bar { background:#334155; }
+    .ft-bar > span { display:block; height:100%; border-radius:99px; background:#6366f1; }
+    .ft-table { width:100%; border-collapse:collapse; font-size:.78rem; }
+    .ft-table th { text-align:left; color:#64748b; font-weight:700; padding:.65rem .5rem; border-bottom:1px solid #e2e8f0; white-space:nowrap; }
+    .dark .ft-table th { border-color:#334155; color:#94a3b8; }
+    .ft-table td { padding:.7rem .5rem; border-bottom:1px solid #f1f5f9; vertical-align:middle; }
+    .dark .ft-table td { border-color:#1e293b; }
+    .ft-pill { display:inline-flex; border-radius:99px; padding:.2rem .5rem; font-size:.65rem; font-weight:700; }
+    .ft-kpi { font-size:1.35rem; font-weight:800; letter-spacing:-.03em; margin-top:.3rem; }
+  </style>
+  <section id="financeTracker" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 space-y-5">
+    <div class="flex flex-wrap items-end justify-between gap-3 pt-2">
+      <div><div class="text-xs font-bold uppercase tracking-widest text-indigo-500">Level 2 · Actuals & goals</div><h2 class="text-2xl font-extrabold tracking-tight mt-1">Personal Finance Tracker</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Record what actually happened, compare it with your plan, and build goal-specific deposits.</p></div>
+      <div class="flex flex-wrap gap-2"><button id="ftExport" class="ft-btn bg-slate-900 text-white dark:bg-indigo-600">Export backup</button><button id="ftCsv" class="ft-btn border border-slate-300 dark:border-slate-700">Download transactions CSV</button><label class="ft-btn border border-slate-300 dark:border-slate-700 cursor-pointer">Import backup<input id="ftImport" type="file" accept="application/json" class="hidden"></label></div>
+    </div>
+    <div class="ft-card flex flex-wrap items-center justify-between gap-3">
+      <div><div class="text-sm font-bold">Monthly control centre</div><p class="text-xs text-slate-500 dark:text-slate-400">Select a month to review or backfill its records.</p></div>
+      <div class="flex items-center gap-2"><label for="ftMonth" class="ft-label mb-0">Reporting month</label><input id="ftMonth" type="month" class="ft-input w-44"></div>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="ft-card"><div class="text-xs text-slate-500">Income recorded</div><div id="ftIncomeKpi" class="ft-kpi text-emerald-600">₹0</div><div class="text-[11px] text-slate-400 mt-1">Actual credits this month</div></div>
+      <div class="ft-card"><div class="text-xs text-slate-500">Expenses recorded</div><div id="ftExpenseKpi" class="ft-kpi text-rose-600">₹0</div><div class="text-[11px] text-slate-400 mt-1">Consumption / bills</div></div>
+      <div class="ft-card"><div class="text-xs text-slate-500">Goal deposits</div><div id="ftGoalKpi" class="ft-kpi text-indigo-600">₹0</div><div class="text-[11px] text-slate-400 mt-1">Transfers into goal funds</div></div>
+      <div class="ft-card"><div class="text-xs text-slate-500">Net cash flow</div><div id="ftNetKpi" class="ft-kpi">₹0</div><div class="text-[11px] text-slate-400 mt-1">Income − expenses − goal deposits</div></div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-5 items-start">
+      <div class="lg:col-span-2 ft-card space-y-3">
+        <div><h3 class="font-bold">Add a transaction</h3><p class="text-xs text-slate-500 dark:text-slate-400">Use “Goal deposit” when moving money into a dedicated savings bucket. It is not treated as consumption.</p></div>
+        <form id="ftTransactionForm" class="space-y-3">
+          <div class="grid grid-cols-2 gap-2"><div><label class="ft-label">Type</label><select id="ftType" class="ft-input"><option value="expense">Expense</option><option value="income">Income</option><option value="contribution">Goal deposit</option><option value="withdrawal">Goal withdrawal</option></select></div><div><label class="ft-label">Amount (₹)</label><input id="ftAmount" class="ft-input" type="number" min="1" step="1" required placeholder="e.g. 850"></div></div>
+          <div class="grid grid-cols-2 gap-2"><div><label class="ft-label">Date</label><input id="ftDate" class="ft-input" type="date" required></div><div><label class="ft-label">Category</label><select id="ftCategory" class="ft-input"><option>Food</option><option>Rent</option><option>Groceries</option><option>Commute</option><option>Bills & utilities</option><option>Healthcare</option><option>Shopping</option><option>Dining & entertainment</option><option>Travel</option><option>Education</option><option>Other</option></select></div></div>
+          <div id="ftGoalSelectWrap" class="hidden"><label class="ft-label">Linked goal</label><select id="ftGoalSelect" class="ft-input"></select></div>
+          <div><label class="ft-label">Description / merchant</label><input id="ftDescription" class="ft-input" maxlength="90" placeholder="e.g. Monthly groceries"></div>
+          <button class="ft-btn w-full bg-indigo-600 text-white hover:bg-indigo-700" type="submit">Save transaction</button>
+        </form>
+        <div class="border-t border-slate-100 dark:border-slate-800 pt-3"><div class="flex justify-between text-xs"><span class="text-slate-500">Simulator planned monthly income</span><strong id="ftPlannedIncome">—</strong></div><p class="text-[11px] text-slate-400 mt-1">Reference only; actual income is counted when you record an income transaction.</p></div>
+      </div>
+      <div class="lg:col-span-3 ft-card">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-3"><div><h3 class="font-bold">Monthly transaction ledger</h3><p class="text-xs text-slate-500 dark:text-slate-400">Edit or delete an entry to correct your records.</p></div><span id="ftCount" class="text-xs text-slate-500">0 entries</span></div>
+        <div class="overflow-x-auto"><table class="ft-table"><thead><tr><th>Date</th><th>Transaction</th><th>Category / Goal</th><th class="text-right">Amount</th><th></th></tr></thead><tbody id="ftLedger"><tr><td colspan="5" class="text-center text-slate-400 py-8">No transactions for this month yet.</td></tr></tbody></table></div>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="ft-card space-y-3"><div class="flex justify-between items-center"><div><h3 class="font-bold">Spending by category</h3><p class="text-xs text-slate-500">Actual expense distribution for selected month.</p></div></div><div id="ftCategoryBars" class="space-y-3"><p class="text-xs text-slate-400">Add expenses to see category analysis.</p></div></div>
+      <div class="ft-card space-y-3"><div><h3 class="font-bold">Budget guardrails</h3><p class="text-xs text-slate-500">Set monthly category limits. The tracker flags overspending; it does not block transactions.</p></div><form id="ftBudgetForm" class="grid grid-cols-2 sm:grid-cols-3 gap-2"><div><label class="ft-label">Food</label><input class="ft-input" type="number" min="0" id="bud-Food" placeholder="₹ limit"></div><div><label class="ft-label">Rent</label><input class="ft-input" type="number" min="0" id="bud-Rent" placeholder="₹ limit"></div><div><label class="ft-label">Groceries</label><input class="ft-input" type="number" min="0" id="bud-Groceries" placeholder="₹ limit"></div><div><label class="ft-label">Commute</label><input class="ft-input" type="number" min="0" id="bud-Commute" placeholder="₹ limit"></div><div><label class="ft-label">Bills & utilities</label><input class="ft-input" type="number" min="0" id="bud-Bills" placeholder="₹ limit"></div><div class="flex items-end"><button class="ft-btn bg-slate-900 text-white dark:bg-indigo-600 w-full">Save limits</button></div></form><div id="ftBudgetStatus" class="space-y-2"></div></div>
+    </div>
+    <div class="ft-card space-y-4">
+      <div class="flex flex-wrap justify-between items-center gap-3"><div><h3 class="font-bold text-lg">Goal vaults</h3><p class="text-xs text-slate-500 dark:text-slate-400">Separate deposits for emergency reserves, vehicle purchases, devices, travel, or any future milestone.</p></div><button id="ftAddGoal" class="ft-btn bg-indigo-600 text-white">＋ Add a goal</button></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3" id="ftGoals"></div>
+      <div class="text-[11px] text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-3">Goal balances are calculated from opening balances, deposits and withdrawals recorded in this tracker. Market returns and interest are not assumed.</div>
+    </div>
+    <div class="ft-card flex flex-wrap justify-between items-center gap-2"><div><div class="font-bold text-sm">Your data stays in this browser</div><p class="text-xs text-slate-500">Records are saved locally on this device. Export backups regularly before clearing browser data or changing devices.</p></div><button id="ftReset" class="ft-btn border border-rose-300 text-rose-600">Clear tracker data</button></div>
+  </section>
+  <dialog id="ftGoalDialog" class="rounded-2xl p-0 w-[min(92vw,480px)] shadow-2xl backdrop:bg-slate-950/50"><form id="ftGoalForm" class="p-5 space-y-3"><div class="flex justify-between"><div><h3 class="font-bold text-lg">Create a savings goal</h3><p class="text-xs text-slate-500">Set a target and optional starting balance.</p></div><button type="button" id="ftGoalClose" class="text-slate-400 text-xl">×</button></div><div><label class="ft-label">Goal name</label><input id="ftGoalName" class="ft-input" required maxlength="50" placeholder="e.g. Car down payment"></div><div class="grid grid-cols-2 gap-2"><div><label class="ft-label">Target amount (₹)</label><input id="ftGoalTarget" class="ft-input" type="number" min="1" required placeholder="e.g. 500000"></div><div><label class="ft-label">Opening balance (₹)</label><input id="ftGoalOpening" class="ft-input" type="number" min="0" value="0"></div></div><div><label class="ft-label">Target date (optional)</label><input id="ftGoalDate" class="ft-input" type="date"></div><button class="ft-btn bg-indigo-600 text-white w-full">Create goal</button></form></dialog>
+  <script>
+  (() => {
+    const KEY='stipendFinanceTracker_v1';
+    const money=n=>'₹'+Math.round(n||0).toLocaleString('en-IN');
+    const today=()=>new Date().toISOString().slice(0,10);
+    const monthNow=()=>today().slice(0,7);
+    const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{transactions:[],goals:[],budgets:{}}}catch{return {transactions:[],goals:[],budgets:{}}}};
+    let db=load(); let month=monthNow();
+    const $=id=>document.getElementById(id);
+    const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
+    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const goalById=id=>db.goals.find(g=>g.id===id);
+    const goalBalance=g=>g.opening+db.transactions.filter(t=>t.goalId===g.id).reduce((a,t)=>a+(t.type==='contribution'?t.amount:t.type==='withdrawal'?-t.amount:0),0);
+    function render(){
+      const ts=db.transactions.filter(t=>t.date.startsWith(month));
+      const sum=type=>ts.filter(t=>t.type===type).reduce((a,t)=>a+t.amount,0);
+      const income=sum('income'),expense=sum('expense'),contrib=sum('contribution'),withdraw=sum('withdrawal'),net=income-expense-contrib+withdraw;
+      $('ftIncomeKpi').textContent=money(income);$('ftExpenseKpi').textContent=money(expense);$('ftGoalKpi').textContent=money(contrib);$('ftNetKpi').textContent=money(net);$('ftNetKpi').className='ft-kpi '+(net>=0?'text-emerald-600':'text-rose-600');
+      $('ftCount').textContent=ts.length+' entr'+(ts.length===1?'y':'ies');
+      const ordered=[...ts].sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
+      $('ftLedger').innerHTML=ordered.length?ordered.map(t=>{const label={income:'Income',expense:'Expense',contribution:'Goal deposit',withdrawal:'Goal withdrawal'}[t.type];const signed=t.type==='income'||t.type==='withdrawal'?'+':'−';const col=t.type==='income'||t.type==='withdrawal'?'text-emerald-600':'text-rose-600';const g=goalById(t.goalId);return `<tr><td class="whitespace-nowrap">${esc(t.date)}</td><td><div class="font-semibold">${esc(t.description||label)}</div><span class="ft-pill ${t.type==='income'?'bg-emerald-100 text-emerald-700':t.type==='contribution'?'bg-indigo-100 text-indigo-700':t.type==='withdrawal'?'bg-sky-100 text-sky-700':'bg-rose-100 text-rose-700'}">${label}</span></td><td>${esc(g?g.name:t.category||'—')}</td><td class="text-right font-bold ${col} whitespace-nowrap">${signed}${money(t.amount)}</td><td><button data-del="${t.id}" class="text-rose-500 font-bold px-2" title="Delete">×</button></td></tr>`}).join(''):'<tr><td colspan="5" class="text-center text-slate-400 py-8">No transactions for this month yet.</td></tr>';
+      const cats={};ts.filter(t=>t.type==='expense').forEach(t=>cats[t.category]=(cats[t.category]||0)+t.amount);const entries=Object.entries(cats).sort((a,b)=>b[1]-a[1]);const max=Math.max(1,...entries.map(x=>x[1]));
+      $('ftCategoryBars').innerHTML=entries.length?entries.map(([c,v])=>`<div><div class="flex justify-between text-xs mb-1"><span class="font-semibold">${esc(c)}</span><span>${money(v)} · ${(v/Math.max(1,expense)*100).toFixed(0)}%</span></div><div class="ft-bar"><span style="width:${v/max*100}%"></span></div></div>`).join(''):'<p class="text-xs text-slate-400">Add expenses to see category analysis.</p>';
+      renderBudgets(ts);renderGoals();renderGoalSelect();
+      const planned=$('input-totalIncome');$('ftPlannedIncome').textContent=planned?money(Number(planned.value)):'—';
+    }
+    function renderBudgets(ts){const cats=['Food','Rent','Groceries','Commute','Bills'];let html='';cats.forEach(c=>{const limit=Number(db.budgets[c]||0);const spent=ts.filter(t=>t.type==='expense'&&((c==='Bills'&&t.category==='Bills & utilities')||t.category===c)).reduce((a,t)=>a+t.amount,0);if(limit>0){const pct=spent/limit*100;html+=`<div><div class="flex justify-between text-xs mb-1"><span>${c}: ${money(spent)} / ${money(limit)}</span><strong class="${pct>100?'text-rose-600':'text-slate-500'}">${pct.toFixed(0)}%</strong></div><div class="ft-bar"><span style="width:${Math.min(100,pct)}%;background:${pct>100?'#e11d48':'#0d9488'}"></span></div></div>`}});$('ftBudgetStatus').innerHTML=html||'<p class="text-xs text-slate-400">No budget limits set.</p>';cats.forEach(c=>{const el=$('bud-'+c);if(el&&document.activeElement!==el)el.value=db.budgets[c]||''})}
+    function renderGoalSelect(){const opts=db.goals.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('');$('ftGoalSelect').innerHTML=opts||'<option value="">Create a goal first</option>';}
+    function renderGoals(){const host=$('ftGoals');if(!db.goals.length){host.innerHTML='<div class="col-span-full rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center"><div class="font-semibold">No goals created yet</div><p class="text-xs text-slate-500 mt-1">Add an emergency fund, vehicle down payment, bike, car, or another milestone.</p></div>';return;}host.innerHTML=db.goals.map(g=>{const bal=Math.max(0,goalBalance(g)),pct=Math.min(100,bal/g.target*100),remaining=Math.max(0,g.target-bal);const monthly=db.transactions.filter(t=>t.goalId===g.id&&t.type==='contribution'&&t.date.startsWith(month)).reduce((a,t)=>a+t.amount,0);return `<article class="rounded-xl border border-slate-200 dark:border-slate-700 p-4 space-y-3"><div class="flex justify-between gap-2"><div><div class="font-bold">${esc(g.name)}</div><div class="text-[11px] text-slate-400">${g.date?'Target · '+esc(g.date):'No target date'}</div></div><button data-goal-delete="${g.id}" class="text-slate-400 hover:text-rose-600" title="Delete goal">×</button></div><div class="flex items-end justify-between"><div><div class="text-xs text-slate-500">Current balance</div><div class="text-xl font-extrabold text-indigo-600">${money(bal)}</div></div><div class="text-right"><div class="text-xs text-slate-500">Target</div><div class="font-bold">${money(g.target)}</div></div></div><div class="ft-bar h-2.5"><span style="width:${pct}%"></span></div><div class="flex justify-between text-xs"><strong>${pct.toFixed(1)}% complete</strong><span class="text-slate-500">${money(remaining)} to go</span></div><div class="text-[11px] text-slate-500">Deposited this month: <strong>${money(monthly)}</strong></div><div class="grid grid-cols-2 gap-2"><button data-goal-add="${g.id}" class="ft-btn bg-indigo-600 text-white">＋ Deposit</button><button data-goal-withdraw="${g.id}" class="ft-btn border border-slate-300 dark:border-slate-600">Withdraw</button></div></article>`}).join('')}
+    $('ftMonth').value=month;$('ftDate').value=today();
+    $('ftType').addEventListener('change',()=>{const isGoal=['contribution','withdrawal'].includes($('ftType').value);$('ftGoalSelectWrap').classList.toggle('hidden',!isGoal);$('ftCategory').disabled=isGoal});
+    $('ftTransactionForm').addEventListener('submit',e=>{e.preventDefault();const type=$('ftType').value,amount=Number($('ftAmount').value),date=$('ftDate').value,goalId=$('ftGoalSelect').value;if(!Number.isFinite(amount)||amount<=0||!date)return;if(['contribution','withdrawal'].includes(type)&&!goalById(goalId)){alert('Create/select a goal first.');return;}if(type==='withdrawal'&&amount>goalBalance(goalById(goalId))){alert('Withdrawal exceeds the recorded goal balance.');return;}db.transactions.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),type,amount, date,category:$('ftCategory').value,description:$('ftDescription').value.trim(),goalId:['contribution','withdrawal'].includes(type)?goalId:null,created:Date.now()});save();$('ftAmount').value='';$('ftDescription').value='';month=date.slice(0,7);$('ftMonth').value=month;render();});
+    $('ftMonth').addEventListener('change',e=>{month=e.target.value||monthNow();render()});
+    $('ftLedger').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b&&confirm('Delete this transaction?')){db.transactions=db.transactions.filter(t=>t.id!==b.dataset.del);save();render()}});
+    $('ftBudgetForm').addEventListener('submit',e=>{e.preventDefault();['Food','Rent','Groceries','Commute','Bills'].forEach(c=>{const v=Number($('bud-'+c).value);if(v>0)db.budgets[c]=v;else delete db.budgets[c]});save();render()});
+    const dlg=$('ftGoalDialog');$('ftAddGoal').onclick=()=>dlg.showModal();$('ftGoalClose').onclick=()=>dlg.close();
+    $('ftGoalForm').addEventListener('submit',e=>{e.preventDefault();const target=Number($('ftGoalTarget').value),opening=Number($('ftGoalOpening').value||0);if(target<=0||opening<0)return;db.goals.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name:$('ftGoalName').value.trim(),target,opening,date:$('ftGoalDate').value});save();dlg.close();e.target.reset();$('ftGoalOpening').value=0;render()});
+    $('ftGoals').addEventListener('click',e=>{const add=e.target.closest('[data-goal-add]'),wd=e.target.closest('[data-goal-withdraw]'),del=e.target.closest('[data-goal-delete]');if(add||wd){const id=(add||wd).dataset.goalAdd||(wd&&wd.dataset.goalWithdraw);const g=goalById(id);const raw=prompt((add?'Deposit into ':'Withdraw from ')+g.name+' (₹):');if(raw===null)return;const amount=Number(raw);if(!Number.isFinite(amount)||amount<=0)return;if(wd&&amount>goalBalance(g)){alert('Withdrawal exceeds recorded balance.');return;}db.transactions.push({id:String(Date.now())+Math.random(),type:add?'contribution':'withdrawal',amount,date:today(),category:'Goal transfer',description:add?'Goal deposit':'Goal withdrawal',goalId:id,created:Date.now()});save();month=monthNow();$('ftMonth').value=month;render()}else if(del&&confirm('Delete this goal and all its linked deposit/withdrawal records?')){const id=del.dataset.goalDelete;db.goals=db.goals.filter(g=>g.id!==id);db.transactions=db.transactions.filter(t=>t.goalId!==id);save();render()}});
+    $('ftExport').onclick=()=>{const blob=new Blob([JSON.stringify({...db,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});download(blob,'stipend-finance-backup-'+today()+'.json')};
+    $('ftCsv').onclick=()=>{const rows=[['Date','Type','Description','Category','Goal','Amount'],...db.transactions.map(t=>[t.date,t.type,t.description,t.category,goalById(t.goalId)?.name||'',t.amount])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');download(new Blob([csv],{type:'text/csv'}),'stipend-transactions.csv')};
+    function download(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+    $('ftImport').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x.transactions)||!Array.isArray(x.goals))throw Error();if(!confirm('Replace current tracker records with this backup?'))return;db={transactions:x.transactions,goals:x.goals,budgets:x.budgets||{}};save();render();alert('Backup restored.')}catch{alert('Invalid tracker backup file.')}e.target.value=''});
+    $('ftReset').onclick=()=>{if(confirm('Permanently clear all tracker transactions, goals and budgets from this browser? Export a backup first if needed.')){db={transactions:[],goals:[],budgets:{}};save();render()}};
+    const incomeInput=$('input-totalIncome');if(incomeInput){new MutationObserver(render).observe(incomeInput,{attributes:true,attributeFilter:['value']});incomeInput.addEventListener('input',render);incomeInput.addEventListener('change',render)}
+    render();
+  })();
+  </script>
+
 </body>
 </html>
