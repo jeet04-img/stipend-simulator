@@ -282,7 +282,7 @@
             <span id="pct-expenditure" class="w-12 text-right text-xs font-bold text-amber-600 dark:text-amber-400">25.7%</span>
           </div>
 
-          <!-- 4 Organized Expenditure Sub-Categories (Default ₹0) -->
+          <!-- 4 Organized Expenditure Sub-Categories -->
           <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">
             <div class="flex items-center justify-between mb-2">
               <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Expenditure Sub-Categories</span>
@@ -370,19 +370,19 @@
           </div>
         </div>
 
-        <!-- 5. SLIDER: Long-Term Investment (All Sub-Baskets Editable) -->
+        <!-- 5. SLIDER: Long-Term Investment & Insurance Commitments -->
         <div id="card-investment" class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm transition-all">
           <div class="flex items-center justify-between gap-2 mb-3">
             <div class="flex items-center gap-2.5">
               <span class="w-3.5 h-3.5 rounded-full bg-indigo-600 shrink-0"></span>
               <div>
                 <div class="flex items-center gap-2 flex-wrap">
-                  <h3 class="font-bold text-sm sm:text-base">Long-Term Investment</h3>
+                  <h3 class="font-bold text-sm sm:text-base">Long-Term Investment & Insurance</h3>
                   <span id="mfFloorBadge" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">
-                    Min ₹4,000 MF SIP
+                    Min ₹4,000 Fixed Floor
                   </span>
                 </div>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Customize Existing MF SIP, Equity / ETFs, and PPF below</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Includes Existing MF SIP, Equity / ETFs, PPF, LIC Premium & Health Insurance</p>
               </div>
             </div>
 
@@ -406,8 +406,8 @@
             <span id="pct-investment" class="w-12 text-right text-xs font-bold text-indigo-600 dark:text-indigo-400">24.1%</span>
           </div>
 
-          <!-- Editable Sub-Allocation Cards -->
-          <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
+          <!-- Editable Sub-Allocation Cards: Row 1 (Wealth Compounding) -->
+          <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <!-- Editable Existing MF SIP -->
               <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
@@ -436,6 +436,35 @@
                   <span class="absolute left-2.5 text-xs font-bold text-cyan-500">₹</span>
                   <input id="input-ppf" type="number" step="100" min="0" value="2500"
                     class="w-full pl-6 pr-2 py-1 text-right font-bold text-xs sm:text-sm rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-cyan-600 dark:text-cyan-400 focus:ring-2 focus:ring-cyan-500 outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 2: Insurance Commitments (LIC Premium & Health Insurance) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- Editable LIC Premium -->
+              <div class="p-2.5 rounded-xl bg-teal-50/50 dark:bg-teal-950/20 border border-teal-200/80 dark:border-teal-800/60">
+                <div class="flex items-center justify-between mb-1">
+                  <label for="input-licPremium" class="text-[11px] font-semibold text-teal-800 dark:text-teal-300">LIC Premium (Monthly)</label>
+                  <span id="licAnnualTag" class="text-[10px] font-medium text-teal-600 dark:text-teal-400">₹0/yr</span>
+                </div>
+                <div class="relative flex items-center">
+                  <span class="absolute left-2.5 text-xs font-bold text-teal-500">₹</span>
+                  <input id="input-licPremium" type="number" step="100" min="0" value="0"
+                    class="w-full pl-6 pr-2 py-1 text-right font-bold text-xs sm:text-sm rounded-lg bg-white dark:bg-slate-900 border border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-300 focus:ring-2 focus:ring-teal-500 outline-none" />
+                </div>
+              </div>
+
+              <!-- Editable Health Insurance -->
+              <div class="p-2.5 rounded-xl bg-teal-50/50 dark:bg-teal-950/20 border border-teal-200/80 dark:border-teal-800/60">
+                <div class="flex items-center justify-between mb-1">
+                  <label for="input-healthIns" class="text-[11px] font-semibold text-teal-800 dark:text-teal-300">Health Insurance (Monthly)</label>
+                  <span id="healthAnnualTag" class="text-[10px] font-medium text-teal-600 dark:text-teal-400">₹0/yr</span>
+                </div>
+                <div class="relative flex items-center">
+                  <span class="absolute left-2.5 text-xs font-bold text-teal-500">₹</span>
+                  <input id="input-healthIns" type="number" step="100" min="0" value="0"
+                    class="w-full pl-6 pr-2 py-1 text-right font-bold text-xs sm:text-sm rounded-lg bg-white dark:bg-slate-900 border border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-300 focus:ring-2 focus:ring-teal-500 outline-none" />
                 </div>
               </div>
             </div>
@@ -536,7 +565,7 @@
             <span class="text-[11px] font-medium text-indigo-600 dark:text-indigo-400">12% Equity • 7.1% PPF</span>
           </div>
           <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">
-            Includes automatic <strong class="text-slate-700 dark:text-slate-200">+₹6,117/mo</strong> investment step-up after your loan ends in Sep '27.
+            Compounds MF/ETFs & PPF (excludes LIC/Health premiums), with <strong class="text-slate-700 dark:text-slate-200">+₹6,117/mo</strong> step-up after Sep '27.
           </p>
 
           <div class="h-44 w-full">
@@ -589,6 +618,8 @@
         wishlist: 10000,
         existingSip: 4000,
         ppf: 2500,
+        licPremium: 0,
+        healthIns: 0,
         activePreset: 'balanced',
         darkMode: null,
         pinned: {
@@ -626,11 +657,15 @@
         }
       }
 
+      function getFixedInvestmentCommitments() {
+        return (state.existingSip || 0) + (state.licPremium || 0) + (state.healthIns || 0);
+      }
+
       const MIN_LIMITS = {
         savingsAccount: 0,
         expenditure: 0,
         emergency: 0,
-        investment: state.existingSip,
+        investment: getFixedInvestmentCommitments(),
         wishlist: 0
       };
 
@@ -638,10 +673,10 @@
       const ALL_BASKET_KEYS = ['savingsAccount', 'expenditure', 'emergency', 'investment', 'wishlist'];
 
       const PRESETS = {
-        balanced: { expenditure: 18000, emergency: 19000, investment: 16883, wishlist: 10000, existingSip: 4000, ppf: 2500 },
-        emergency: { expenditure: 16000, emergency: 28000, investment: 13883, wishlist: 6000, existingSip: 4000, ppf: 1500 },
-        equity: { expenditure: 17000, emergency: 12000, investment: 27883, wishlist: 7000, existingSip: 4000, ppf: 2500 },
-        wishlist: { expenditure: 18000, emergency: 14000, investment: 14883, wishlist: 17000, existingSip: 4000, ppf: 2000 }
+        balanced: { expenditure: 18000, emergency: 19000, investment: 16883, wishlist: 10000, existingSip: 4000, ppf: 2500, licPremium: 0, healthIns: 0 },
+        emergency: { expenditure: 16000, emergency: 28000, investment: 13883, wishlist: 6000, existingSip: 4000, ppf: 1500, licPremium: 0, healthIns: 0 },
+        equity: { expenditure: 17000, emergency: 12000, investment: 27883, wishlist: 7000, existingSip: 4000, ppf: 2500, licPremium: 0, healthIns: 0 },
+        wishlist: { expenditure: 18000, emergency: 14000, investment: 14883, wishlist: 17000, existingSip: 4000, ppf: 2000, licPremium: 0, healthIns: 0 }
       };
 
       function formatINR(num) {
@@ -720,7 +755,7 @@
       }
 
       function setBasketValue(changedKey, rawNewValue) {
-        MIN_LIMITS.investment = state.existingSip;
+        MIN_LIMITS.investment = getFixedInvestmentCommitments();
         state.activePreset = null;
         const availablePool = state.totalIncome - state.emi;
 
@@ -791,7 +826,7 @@
           }
         }
 
-        const maxPpfAllowed = Math.max(0, state.investment - state.existingSip);
+        const maxPpfAllowed = Math.max(0, state.investment - getFixedInvestmentCommitments());
         if (state.ppf > maxPpfAllowed) {
           state.ppf = maxPpfAllowed;
         }
@@ -800,7 +835,7 @@
       }
 
       function updateTotalIncome(rawIncome) {
-        MIN_LIMITS.investment = state.existingSip;
+        MIN_LIMITS.investment = getFixedInvestmentCommitments();
         state.activePreset = null;
 
         const pinnedSum = ALL_BASKET_KEYS.reduce((acc, k) => acc + (state.pinned[k] ? state[k] : 0), 0);
@@ -831,12 +866,37 @@
           distributePoolAcrossKeys(adjustableOutflows, Math.max(0, availablePool - state.savingsAccount - pinnedOutflows));
         }
 
-        const maxPpfAllowed = Math.max(0, state.investment - state.existingSip);
+        const maxPpfAllowed = Math.max(0, state.investment - getFixedInvestmentCommitments());
         if (state.ppf > maxPpfAllowed) {
           state.ppf = maxPpfAllowed;
         }
 
         syncUI();
+      }
+
+      function updateFixedInvestmentSubItem(propName, rawVal) {
+        if (isNaN(rawVal) || rawVal < 0) {
+          syncUI();
+          return;
+        }
+        state.activePreset = null;
+        const pinnedSum = ALL_BASKET_KEYS.reduce((acc, k) => acc + (k !== 'investment' && state.pinned[k] ? state[k] : 0), 0);
+        const minOthers = ALL_BASKET_KEYS.reduce((acc, k) => acc + (k !== 'investment' && !state.pinned[k] ? MIN_LIMITS[k] : 0), 0);
+        const maxPossibleInv = Math.max(0, state.totalIncome - state.emi - pinnedSum - minOthers);
+
+        const otherFixed = getFixedInvestmentCommitments() - (state[propName] || 0);
+        const maxAllowedForItem = Math.max(0, maxPossibleInv - otherFixed);
+        const clampedItem = Math.min(Math.round(rawVal), maxAllowedForItem);
+
+        state[propName] = clampedItem;
+        const newFixedTotal = getFixedInvestmentCommitments();
+        MIN_LIMITS.investment = newFixedTotal;
+
+        if (state.investment < newFixedTotal + state.ppf) {
+          setBasketValue('investment', newFixedTotal + state.ppf);
+        } else {
+          syncUI();
+        }
       }
 
       let donutChart = null;
@@ -857,19 +917,21 @@
               'Emergency Fund',
               'Existing MF SIP',
               'Equity / ETFs & PPF',
+              'Insurance (LIC + Health)',
               'Wishlist Budget',
               'Loan EMI (Fixed)'
             ],
             datasets: [{
-              data: [0, 18000, 19000, 4000, 12883, 10000, 6117],
+              data: [0, 18000, 19000, 4000, 12883, 0, 10000, 6117],
               backgroundColor: [
-                '#0ea5e9',
-                '#f59e0b',
-                '#10b981',
-                '#4338ca',
-                '#6366f1',
-                '#8b5cf6',
-                '#f43f5e'
+                '#0ea5e9', // Sky Blue - Savings Account
+                '#f59e0b', // Amber - Expenditure
+                '#10b981', // Emerald - Emergency
+                '#4338ca', // Deep Indigo - Existing MF SIP
+                '#6366f1', // Indigo - Equity/ETFs + PPF
+                '#14b8a6', // Teal - LIC + Health Insurance
+                '#8b5cf6', // Violet - Wishlist
+                '#f43f5e'  // Rose - Loan EMI
               ],
               borderWidth: 2,
               borderColor: isDark ? '#0f172a' : '#ffffff',
@@ -966,6 +1028,7 @@
       function calculate5YearProjection() {
         const equityMonthlyRate = Math.pow(1.12, 1 / 12) - 1;
         const ppfMonthlyRate = Math.pow(1.071, 1 / 12) - 1;
+        const insuranceOutflow = (state.licPremium || 0) + (state.healthIns || 0);
 
         let equityBalance = 0;
         let ppfBalance = 0;
@@ -976,14 +1039,14 @@
 
         for (let m = 1; m <= 60; m++) {
           const extraFromLoanEnd = (state.phase === 1 && m > 9) ? PHASE1_EMI : 0;
-          const activeMonthlyInvestment = state.investment + extraFromLoanEnd;
+          const activeWealthInvestment = Math.max(0, (state.investment - insuranceOutflow) + extraFromLoanEnd);
 
-          const monthlyPpf = Math.min(state.ppf, Math.max(0, activeMonthlyInvestment - state.existingSip));
-          const monthlyEquity = activeMonthlyInvestment - monthlyPpf;
+          const monthlyPpf = Math.min(state.ppf, Math.max(0, activeWealthInvestment - state.existingSip));
+          const monthlyEquity = Math.max(0, activeWealthInvestment - monthlyPpf);
 
           equityBalance = (equityBalance + monthlyEquity) * (1 + equityMonthlyRate);
           ppfBalance = (ppfBalance + monthlyPpf) * (1 + ppfMonthlyRate);
-          totalPrincipal += activeMonthlyInvestment;
+          totalPrincipal += activeWealthInvestment;
 
           if (m % 12 === 0) {
             yearlyPrincipal.push(Math.round(totalPrincipal));
@@ -995,7 +1058,8 @@
       }
 
       function syncUI() {
-        MIN_LIMITS.investment = state.existingSip;
+        const fixedCommitments = getFixedInvestmentCommitments();
+        MIN_LIMITS.investment = fixedCommitments;
 
         document.getElementById('headerIncomeDisplay').textContent = formatINR(state.totalIncome);
         document.getElementById('infoBarIncomeDisplay').textContent = formatINR(state.totalIncome);
@@ -1109,27 +1173,36 @@
           ? `Itemized Total: ${formatINR(itemizedExpSum)}`
           : 'Itemized: ₹0 (Unassigned)';
 
-        // Editable Investment Sub-Baskets
-        document.getElementById('mfFloorBadge').textContent = `Min ${formatINR(state.existingSip)} MF SIP`;
+        // Editable Investment & Insurance Sub-Baskets
+        document.getElementById('mfFloorBadge').textContent = `Min ${formatINR(fixedCommitments)} Fixed Floor`;
 
-        const maxPpf = Math.max(0, state.investment - state.existingSip);
+        const maxPpf = Math.max(0, state.investment - fixedCommitments);
         const ppfSlider = document.getElementById('slider-ppf');
         ppfSlider.max = Math.min(15000, maxPpf);
         ppfSlider.value = state.ppf;
 
-        const newEquityAmount = Math.max(0, state.investment - state.existingSip - state.ppf);
+        const newEquityAmount = Math.max(0, state.investment - fixedCommitments - state.ppf);
 
         const sipInput = document.getElementById('input-existingSip');
         const eqInput = document.getElementById('input-newEquity');
         const ppfInput = document.getElementById('input-ppf');
+        const licInput = document.getElementById('input-licPremium');
+        const healthInput = document.getElementById('input-healthIns');
 
         sipInput.value = state.existingSip;
         eqInput.value = newEquityAmount;
         ppfInput.value = state.ppf;
+        licInput.value = state.licPremium || 0;
+        healthInput.value = state.healthIns || 0;
+
+        document.getElementById('licAnnualTag').textContent = `${formatINR((state.licPremium || 0) * 12)}/yr`;
+        document.getElementById('healthAnnualTag').textContent = `${formatINR((state.healthIns || 0) * 12)}/yr`;
 
         sipInput.disabled = state.pinned.investment;
         eqInput.disabled = state.pinned.investment;
         ppfInput.disabled = state.pinned.investment;
+        licInput.disabled = state.pinned.investment;
+        healthInput.disabled = state.pinned.investment;
         ppfSlider.disabled = state.pinned.investment;
 
         const annualPpf = state.ppf * 12;
@@ -1162,22 +1235,24 @@
         document.getElementById('kpiEfMonths').textContent = state.emergency > 0 ? `${efMonths} mos` : '∞ mos';
         document.getElementById('kpiEfTarget').textContent = `Target: ${formatINR(efTarget)} (6× Exp)`;
 
-        // Center Savings/Investment Rate
-        const totalWealthBuilding = state.savingsAccount + state.emergency + state.investment;
+        // Center Savings/Investment Rate (Excludes insurance premiums from wealth-building rate)
+        const totalInsurance = (state.licPremium || 0) + (state.healthIns || 0);
+        const totalWealthBuilding = state.savingsAccount + state.emergency + Math.max(0, state.investment - totalInsurance);
         const wealthPct = state.totalIncome > 0
           ? ((totalWealthBuilding / state.totalIncome) * 100).toFixed(1)
           : '0.0';
         document.getElementById('centerSavingsRate').textContent = `${wealthPct}% Saved/Invested`;
 
         // Update Donut Chart
-        const newInvestCombined = Math.max(0, state.investment - state.existingSip);
+        const eqPlusPpf = newEquityAmount + state.ppf;
         if (donutChart) {
           donutChart.data.datasets[0].data = [
             state.savingsAccount,
             state.expenditure,
             state.emergency,
             state.existingSip,
-            newInvestCombined,
+            eqPlusPpf,
+            totalInsurance,
             state.wishlist,
             state.emi
           ];
@@ -1189,7 +1264,8 @@
           { label: 'Expenditure', val: state.expenditure, color: 'bg-amber-500' },
           { label: 'Emergency Fund', val: state.emergency, color: 'bg-emerald-500' },
           { label: 'Existing MF SIP', val: state.existingSip, color: 'bg-indigo-700' },
-          { label: 'Equity/ETFs + PPF', val: newInvestCombined, color: 'bg-indigo-500' },
+          { label: 'Equity/ETFs + PPF', val: eqPlusPpf, color: 'bg-indigo-500' },
+          { label: 'LIC + Health Ins.', val: totalInsurance, color: 'bg-teal-500' },
           { label: 'Wishlist', val: state.wishlist, color: 'bg-violet-500' },
           { label: 'Loan EMI', val: state.emi, color: 'bg-rose-500' }
         ];
@@ -1219,7 +1295,6 @@
         saveSimState();
       }
 
-      // Expose helper so Level 2 backup/restore can read or restore the simulator plan seamlessly
       window.__stipendSimulatorAPI = {
         getState: () => state,
         setState: (incoming) => {
@@ -1289,38 +1364,31 @@
           });
         });
 
+        // Editable Fixed Commitments inside Long-Term Investment (Existing MF SIP, LIC Premium, Health Insurance)
         document.getElementById('input-existingSip').addEventListener('change', (e) => {
-          const rawVal = parseFloat(e.target.value);
-          if (isNaN(rawVal) || rawVal < 0) {
-            syncUI();
-            return;
-          }
-          state.activePreset = null;
-          const pinnedSum = ALL_BASKET_KEYS.reduce((acc, k) => acc + (k !== 'investment' && state.pinned[k] ? state[k] : 0), 0);
-          const minOthers = ALL_BASKET_KEYS.reduce((acc, k) => acc + (k !== 'investment' && !state.pinned[k] ? MIN_LIMITS[k] : 0), 0);
-          const maxPossibleInv = Math.max(0, state.totalIncome - state.emi - pinnedSum - minOthers);
-
-          const newSip = Math.min(Math.round(rawVal), maxPossibleInv);
-          state.existingSip = newSip;
-          MIN_LIMITS.investment = newSip;
-
-          if (state.investment < newSip + state.ppf) {
-            setBasketValue('investment', newSip + state.ppf);
-          } else {
-            syncUI();
-          }
+          updateFixedInvestmentSubItem('existingSip', parseFloat(e.target.value));
         });
 
+        document.getElementById('input-licPremium').addEventListener('change', (e) => {
+          updateFixedInvestmentSubItem('licPremium', parseFloat(e.target.value));
+        });
+
+        document.getElementById('input-healthIns').addEventListener('change', (e) => {
+          updateFixedInvestmentSubItem('healthIns', parseFloat(e.target.value));
+        });
+
+        // Editable Equity / ETFs Input
         document.getElementById('input-newEquity').addEventListener('change', (e) => {
           const rawEq = parseFloat(e.target.value);
           if (isNaN(rawEq) || rawEq < 0) {
             syncUI();
             return;
           }
-          const targetTotalInvestment = state.existingSip + state.ppf + Math.round(rawEq);
+          const targetTotalInvestment = getFixedInvestmentCommitments() + state.ppf + Math.round(rawEq);
           setBasketValue('investment', targetTotalInvestment);
         });
 
+        // Editable PPF Anchor Input
         document.getElementById('input-ppf').addEventListener('change', (e) => {
           const rawPpf = parseFloat(e.target.value);
           if (isNaN(rawPpf) || rawPpf < 0) {
@@ -1329,14 +1397,15 @@
           }
           state.activePreset = null;
           const newPpf = Math.round(rawPpf);
-          const currentEq = Math.max(0, state.investment - state.existingSip - state.ppf);
+          const fixedFloor = getFixedInvestmentCommitments();
+          const currentEq = Math.max(0, state.investment - fixedFloor - state.ppf);
 
-          if (state.existingSip + newPpf <= state.investment) {
+          if (fixedFloor + newPpf <= state.investment) {
             state.ppf = newPpf;
             syncUI();
           } else {
             state.ppf = newPpf;
-            setBasketValue('investment', state.existingSip + newPpf + currentEq);
+            setBasketValue('investment', fixedFloor + newPpf + currentEq);
           }
         });
 
@@ -1376,7 +1445,7 @@
           if (state.phase === 1) return;
           state.phase = 1;
           state.emi = PHASE1_EMI;
-          setBasketValue('investment', Math.max(state.existingSip, state.investment - PHASE1_EMI));
+          setBasketValue('investment', Math.max(getFixedInvestmentCommitments(), state.investment - PHASE1_EMI));
           showToast('Switched to Phase 1: ₹6,117 monthly EMI locked');
         });
 
@@ -1403,7 +1472,9 @@
             state.phase = 1;
             state.emi = PHASE1_EMI;
             state.existingSip = p.existingSip;
-            MIN_LIMITS.investment = state.existingSip;
+            state.licPremium = p.licPremium;
+            state.healthIns = p.healthIns;
+            MIN_LIMITS.investment = getFixedInvestmentCommitments();
             state.expBreakdown = { rent: 0, food: 0, groceries: 0, commuteBills: 0 };
 
             const scale = (state.totalIncome - state.emi) / (70000 - PHASE1_EMI);
@@ -1411,7 +1482,7 @@
             state.emergency = Math.round(p.emergency * scale);
             state.wishlist = Math.round(p.wishlist * scale);
             state.investment = Math.max(MIN_LIMITS.investment, state.totalIncome - state.emi - state.expenditure - state.emergency - state.wishlist);
-            state.ppf = Math.min(p.ppf, Math.max(0, state.investment - state.existingSip));
+            state.ppf = Math.min(p.ppf, Math.max(0, state.investment - getFixedInvestmentCommitments()));
 
             const totalOutflows = state.emi + state.expenditure + state.emergency + state.investment + state.wishlist;
             state.savingsAccount = Math.max(0, state.totalIncome - totalOutflows);
@@ -1424,7 +1495,7 @@
           const currentDark = state.darkMode;
           state = JSON.parse(JSON.stringify(defaultSimState));
           state.darkMode = currentDark;
-          MIN_LIMITS.investment = state.existingSip;
+          MIN_LIMITS.investment = getFixedInvestmentCommitments();
           syncUI();
           showToast('Simulator reset to default ₹70,000 plan.');
         });
@@ -1494,9 +1565,9 @@
         <div><h3 class="font-bold">Add a transaction</h3><p class="text-xs text-slate-500 dark:text-slate-400">Use “Goal deposit” when moving money into a dedicated savings bucket. It is not treated as consumption.</p></div>
         <form id="ftTransactionForm" class="space-y-3">
           <div class="grid grid-cols-2 gap-2"><div><label class="ft-label">Type</label><select id="ftType" class="ft-input"><option value="expense">Expense</option><option value="income">Income</option><option value="contribution">Goal deposit</option><option value="withdrawal">Goal withdrawal</option></select></div><div><label class="ft-label">Amount (₹)</label><input id="ftAmount" class="ft-input" type="number" min="1" step="1" required placeholder="e.g. 850"></div></div>
-          <div class="grid grid-cols-2 gap-2"><div><label class="ft-label">Date</label><input id="ftDate" class="ft-input" type="date" required></div><div><label class="ft-label">Category</label><select id="ftCategory" class="ft-input"><option>Food</option><option>Rent</option><option>Groceries</option><option>Commute</option><option>Bills & utilities</option><option>Healthcare</option><option>Shopping</option><option>Dining & entertainment</option><option>Travel</option><option>Education</option><option>Other</option></select></div></div>
+          <div class="grid grid-cols-2 gap-2"><div><label class="ft-label">Date</label><input id="ftDate" class="ft-input" type="date" required></div><div><label class="ft-label">Category</label><select id="ftCategory" class="ft-input"><option>Food</option><option>Rent</option><option>Groceries</option><option>Commute</option><option>Bills & utilities</option><option>Insurance (LIC / Health)</option><option>Healthcare</option><option>Shopping</option><option>Dining & entertainment</option><option>Travel</option><option>Education</option><option>Other</option></select></div></div>
           <div id="ftGoalSelectWrap" class="hidden"><label class="ft-label">Linked goal</label><select id="ftGoalSelect" class="ft-input"></select></div>
-          <div><label class="ft-label">Description / merchant</label><input id="ftDescription" class="ft-input" maxlength="90" placeholder="e.g. Monthly groceries"></div>
+          <div><label class="ft-label">Description / merchant</label><input id="ftDescription" class="ft-input" maxlength="90" placeholder="e.g. LIC policy transfer"></div>
           <button class="ft-btn w-full bg-indigo-600 text-white hover:bg-indigo-700" type="submit">Save transaction</button>
         </form>
         <div class="border-t border-slate-100 dark:border-slate-800 pt-3"><div class="flex justify-between text-xs"><span class="text-slate-500">Simulator planned monthly income</span><strong id="ftPlannedIncome">—</strong></div><p class="text-[11px] text-slate-400 mt-1">Reference only; actual income is counted when you record an income transaction.</p></div>
